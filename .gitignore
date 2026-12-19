@@ -1,0 +1,14 @@
+*.aux
+*.log
+*.out
+*.toc
+*.hd
+*.idx
+*.ind
+*.ilg
+*.glo
+*.gls
+*.dvi
+*.synctex.gz
+*.fdb_latexmk
+*.fls

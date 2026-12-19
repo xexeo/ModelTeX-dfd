@@ -1,0 +1,43 @@
+% \iffalse meta-comment
+%
+% dfd-magic.dtx -- Data flow diagrams with TikZ
+% Copyright (C) 2026 Geraldo Xexéo
+% Distributed under the LaTeX Project Public License (LPPL), version 1.3c or later.
+%
+% WORK IN PROGRESS. Run  latex dfd-magic.ins  to generate dfd-magic.sty (the .ins is by hand).
+% \fi
+%
+% \iffalse
+%<*driver>
+\documentclass[a4paper,11pt]{ltxdoc}
+\usepackage[T1]{fontenc}
+\usepackage{dfd-magic}
+\begin{document}
+  \DocInput{dfd-magic.dtx}
+\end{document}
+%</driver>
+% \fi
+%
+% \GetFileInfo{dfd-magic.sty}
+% \title{The \textsf{dfd-magic} package}
+% \author{Geraldo Xexéo}
+% \maketitle
+% \begin{abstract}\noindent Data flow diagrams: Gane & Sarson and Yourdon notations, curved arrows by default. Work in progress; the planned design has an easy
+% language and a TikZ language, and uses \textsf{base-magic} for nodes, links and arrow labels.
+% \end{abstract}
+% \StopEventually{}
+% \section{Implementation}
+% \iffalse
+%<*package>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dfd-magic}[2026/12/19 v0.0.1 Data flow diagrams with TikZ (work in progress)]
+\RequirePackage{base-magic}
+\bmagicDefaultRoute{curved}
+%    \end{macrocode}
+% \iffalse
+%</package>
+% \fi
+% \Finale
+\endinput
