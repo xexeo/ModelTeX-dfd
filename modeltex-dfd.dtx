@@ -90,7 +90,7 @@
 % \end{itemize}
 %
 % \subsection{Data dictionary helpers}
-% \DescribeEnv{datadictionary} Typesets a DeMarco/Yourdon structured data dictionary using an aligned two-column layout:
+% \DescribeEnv{datadictionary}\texttt{\textbackslash begin\{datadictionary\}[width]} typesets a DeMarco/Yourdon structured data dictionary using \textsf{tabularx} with a left-aligned wrapping definition column (\texttt{>\{\textbackslash raggedright\textbackslash arraybackslash\}X}, default width \cs{linewidth}):
 % \begin{itemize}
 %   \item \DescribeMacro{\DDEntry}\cs{DDEntry}\marg{name}\marg{definition} adds an entry \emph{name} $=$ \emph{definition}.
 %   \item \DescribeMacro{\DDOptional}\cs{DDOptional}\marg{x} formats optional elements as \texttt{(\emph{x})}.
@@ -128,6 +128,7 @@
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{modeltex-dfd}[2026/12/19 v1.0.0 Data flow diagrams (Yourdon, Gane and Sarson, SSADM) with TikZ]
+\RequirePackage{tabularx}
 \RequirePackage{modeltex-base}
 \modeltexDefaultRoute{curved}
 %    \end{macrocode}
@@ -352,10 +353,10 @@
 %    \end{macrocode}
 % Data dictionary helpers (DeMarco/Yourdon BNF notation).
 %    \begin{macrocode}
-\newenvironment{datadictionary}{%
+\newenvironment{datadictionary}[1][\linewidth]{%
   \par\noindent\small
-  \begin{tabular}{@{}r@{\;=\;}l@{}}%
-}{\end{tabular}\par}
+  \tabularx{#1}{@{}r@{\;=\;}>{\raggedright\arraybackslash}X@{}}%
+}{\endtabularx\par}
 \newcommand\DDEntry[2]{\textbf{#1} & #2 \\}
 \newcommand\DDOptional[1]{(#1)}
 \newcommand\DDRepeat[2][]{%

@@ -13,6 +13,7 @@
 %% 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{modeltex-dfd}[2026/12/19 v1.0.0 Data flow diagrams (Yourdon, Gane and Sarson, SSADM) with TikZ]
+\RequirePackage{tabularx}
 \RequirePackage{modeltex-base}
 \modeltexDefaultRoute{curved}
 \def\dfd@num{}
@@ -218,10 +219,10 @@
     \dfd@do
   \fi
   \endgroup}
-\newenvironment{datadictionary}{%
+\newenvironment{datadictionary}[1][\linewidth]{%
   \par\noindent\small
-  \begin{tabular}{@{}r@{\;=\;}l@{}}%
-}{\end{tabular}\par}
+  \tabularx{#1}{@{}r@{\;=\;}>{\raggedright\arraybackslash}X@{}}%
+}{\endtabularx\par}
 \newcommand\DDEntry[2]{\textbf{#1} & #2 \\}
 \newcommand\DDOptional[1]{(#1)}
 \newcommand\DDRepeat[2][]{%
