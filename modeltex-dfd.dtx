@@ -15,6 +15,11 @@
 \ifdefined\directlua\else\usepackage[utf8]{inputenc}\fi
 \usepackage{lmodern}
 \usepackage{modeltex-dfd}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{modeltexmanualcode}{Verbatim}
+  {fontsize=\small,breaklines,breakanywhere,numbers=left,firstnumber=last,xleftmargin=2em}
+\DefineVerbatimEnvironment{modeltexmanualexample}{Verbatim}
+  {fontsize=\footnotesize,breaklines,breakanywhere,gobble=2}
 \begin{document}
   \DocInput{modeltex-dfd.dtx}
 \end{document}
@@ -43,7 +48,7 @@
 % \end{abstract}
 %
 % \section{The easy language}
-% \begin{verbatim}
+% \begin{modeltexmanualexample}
 % \begin{dfd}[notation=gane,parent=1,auto number]
 %   \External[at={(0,3)}]{student}{Student}
 %   \Process[at={(5,3)},location=Portal]{enroll}{Enroll in Course}
@@ -52,7 +57,7 @@
 %   \Flow[bend=18]{enroll}{student}{Confirmation}
 %   \Flow[route=straight,bidirectional]{enroll}{reg}{Record}
 % \end{dfd}
-% \end{verbatim}
+% \end{modeltexmanualexample}
 %
 % \subsection{Environment keys}
 % \begin{itemize}
@@ -125,23 +130,23 @@
 % \iffalse
 %<*package>
 % \fi
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{modeltex-dfd}[2026/12/19 v1.0.0 Data flow diagrams (Yourdon, Gane and Sarson, SSADM) with TikZ]
 \RequirePackage{tabularx}
 \RequirePackage{modeltex-base}
 \modeltexDefaultRoute{curved}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % Internal state set right before each node is drawn, plus automatic numbering counter.
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \def\dfd@num{}
 \def\dfd@loc{}
 \def\dfd@dup{0}
 \def\dfd@ctrl{0}
 \newcount\dfd@pcount
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % The TikZ language: node and flow styles for Yourdon/DeMarco, Gane \& Sarson, and SSADM.
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \tikzset{
   dfd external/.style={modeltex node,minimum width=2.4cm,minimum height=1.35cm,font=\small,text width=2cm,
     path picture={
@@ -219,9 +224,9 @@
   dfd control flow/.style={dashed},
   dfd continuous flow/.style={arrows={-{Stealth[length=2.2mm]Stealth[length=2.2mm]}}},
   dfd bidir flow/.style={arrows={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}}}}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % Keys of the environment, nodes and flows.
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \def\dfd@notation{yourdon}\def\dfd@storeshape{open}
 \def\dfd@level{}\def\dfd@parent{}\def\dfd@autonum{0}
 \pgfqkeys{/dfd/diagram}{
@@ -254,9 +259,9 @@
   \dfd@pcount=0
   \pgfqkeys{/dfd/diagram}{#1}%
   \tikzpicture}{\endtikzpicture\endgroup}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % Core node builder \cs{dfd@mk}\marg{style}\marg{keys}\marg{id}\marg{text}\marg{number-in-text}\marg{is-process}.
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \def\dfd@yourdon{yourdon}\def\dfd@gane{gane}\def\dfd@ssadm{ssadm}\def\dfd@rd{rounded}
 \def\dfd@ctx{context}
 \def\dfd@mk#1#2#3#4#5#6{%
@@ -319,10 +324,10 @@
     \fi
   \fi\fi
   \endgroup}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % Flow command: delegates to \cs{modeltexLink} for standard routes, and handles
 % multi-segment \texttt{route=hvh}, \texttt{route=vhv}, and \texttt{via=\{(x,y)\}}.
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \def\dfd@rt@hvh{hvh}\def\dfd@rt@vhv{vhv}
 \newcommand\Flow[4][]{%
   \begingroup
@@ -350,9 +355,9 @@
     \dfd@do
   \fi
   \endgroup}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % Data dictionary helpers (DeMarco/Yourdon BNF notation).
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \newenvironment{datadictionary}[1][\linewidth]{%
   \par\noindent\small
   \tabularx{#1}{@{}r@{\;=\;}>{\raggedright\arraybackslash}X@{}}%
@@ -366,7 +371,7 @@
   \@for\dfd@item:=#1\do{\dfd@sep\dfd@item\def\dfd@sep{\;\textbar\;}}%
   \endgroup]}
 \newcommand\DDComment[1]{\textit{* #1 *}}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</package>
 % \fi
