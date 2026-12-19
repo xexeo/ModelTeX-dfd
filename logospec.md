@@ -11,4 +11,11 @@ Purpose: logo for the LaTeX package **dfd-magic** (Data flow diagrams).
 - Do not use trademarked symbols of the notations; draw the generic shapes only.
 
 ## File to deliver
-- `logo.png`: 1200x400 px, transparent background, placed at the root of the repository and copied to `docs/logo.png` (used by `README.md` and by the web page). Today it is a **black square placeholder**: another AI (or the author) replaces it by the real logo following this specification. Also deliver `logo.svg` (vector) next to it.
+- `logo.png`: 1200x400 px, transparent background, placed at the root of the repository and copied to `docs/logo.png` (used by `README.md` and by the web page). The original file was a **black square placeholder**. Also deliver `logo.svg` (vector) next to it.
+
+## Status do logo
+
+**Status do logo: concluído** (2026-12-19). As caixas pretas foram substituídas.
+
+- [PNG transparente 1200 × 400](logo.png), também em [docs/logo.png](docs/logo.png).
+- [Banner vetorial](logo.svg) e [ícone SVG 64 × 64](favicon.svg).
