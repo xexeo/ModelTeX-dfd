@@ -1,0 +1,17 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{modeltex-dfd}
+\begin{document}
+\begin{dfd}[notation=yourdon]
+  \External[at={(0,2.6)},color=blue!8]{stu}{Student}
+  \External[at={(10.4,2.6)},color=blue!8]{prof}{Professor}
+  \External[at={(5.2,-2.2)},color=blue!8]{fin}{Finance Office}
+  \Process[at={(5.2,2.6)},number=0,minimum size=3.1cm,text width=2.4cm,color=orange!12]{sys}{Academic Enrollment System}
+  \Flow[bend=22,label pos=n]{stu}{sys}{Course Request}
+  \Flow[bend=22,label pos=s]{sys}{stu}{Schedule \& Receipt}
+  \Flow[bend=22,label pos=n]{sys}{prof}{Class Roster}
+  \Flow[bend=22,label pos=s]{prof}{sys}{Grades \& Syllabus}
+  \Flow[route=straight,bidirectional,label pos=e]{sys}{fin}{Tuition Status}
+\end{dfd}
+\end{document}

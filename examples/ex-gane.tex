@@ -1,0 +1,22 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{modeltex-dfd}
+\begin{document}
+\begin{dfd}[notation=gane]
+  \External[at={(0,6.2)},color=yellow!30]{stu}{Student}
+  \External[at={(11.2,6.2)},color=yellow!30,duplicate]{coord}{Coordinator}
+  \Process[at={(5.2,3.2)},number=1,location=Portal,color=blue!8]{sm}{Enroll in Course}
+  \Process[at={(11.2,3.2)},number=2,location=Admin,color=blue!8]{cc}{Create Courses}
+  \Store[at={(0,0)},number=D1,color=green!10]{students}{Students}
+  \Store[at={(5.2,0)},number=D2,color=green!10,duplicate]{enr}{Enrollments}
+  \Store[at={(11.2,0)},number=D3,color=green!10]{courses}{Courses}
+  \Flow[route=hv,label pos=n]{stu.east}{sm.north}{Enrollment Request}
+  \Flow[route=hv,label pos=s,label at=.25]{sm.west}{stu.south}{Confirmation}
+  \Flow[route=straight,label pos=w]{students.north}{sm.south west}{Student Record}
+  \Flow[route=straight,bidirectional,label pos=e]{sm.south}{enr.north}{Enrollment}
+  \Flow[route=straight,label pos=e]{coord.south}{cc.north}{Course Spec}
+  \Flow[route=straight,label pos=e]{cc.south}{courses.north}{Course}
+  \Flow[route=straight,label pos=n]{courses.west}{sm.east}{Available Seats}
+\end{dfd}
+\end{document}

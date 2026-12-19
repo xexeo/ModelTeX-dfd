@@ -1,0 +1,21 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{modeltex-dfd}
+\begin{document}
+\begin{dfd}[notation=yourdon]
+  \External[at={(0,4.6)},color=gray!12]{cust}{Customer}
+  \Process[at={(5.2,4.6)},number=1,color=blue!8]{val}{Validate Order}
+  \Process[at={(10.6,4.6)},number=2,color=blue!8]{ship}{Fulfill Order}
+  \ControlProcess[at={(7.9,1.3)},number=C1,color=red!8]{ctrl}{Audit Trigger}
+  \Store[at={(2.2,0)},number=D1]{inv}{Inventory}
+  \Store[at={(10.6,0)},number=D2,duplicate]{ord}{Orders}
+  \Flow[bend=18,label pos=n]{cust}{val}{Order Form}
+  \Flow[bend=18,label pos=s]{val}{cust}{Receipt}
+  \Flow[route=straight,label pos=n]{val}{ship}{Approved Order}
+  \Flow[bend=-18,label pos=w]{inv}{val}{Stock Level}
+  \Flow[route=straight,bidirectional,label pos=e]{ship}{ord}{Order Status}
+  \Flow[control,route=straight,label pos=w]{val}{ctrl}{Threshold Alert}
+  \Flow[control,route=straight,label pos=e]{ctrl}{ship}{Hold / Release}
+\end{dfd}
+\end{document}

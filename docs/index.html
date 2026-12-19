@@ -3,31 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>dfd-magic — Data Flow Diagrams for LaTeX & TikZ</title>
+  <title>modeltex-dfd — Data Flow Diagrams for LaTeX &amp; TikZ</title>
   <meta name="description" content="Data flow diagrams (DFD) for LaTeX and TikZ supporting Gane & Sarson and Yourdon/DeMarco notations with curved arrows by default.">
   <meta name="author" content="Geraldo Xexéo">
-  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/dfd-magic/">
-  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/dfd-magic/pt/">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-dfd/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-dfd/pt/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="mtx-bar" id="modeltex-bar"><div class="wrap mtx-inner"><a class="mtx-brand" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a><span class="mtx-tag">Diagrams for LaTeX &amp; TikZ</span><span class="mtx-links" aria-label="All packages"><a href="https://xexeo.github.io/ModelTeX-bpmn/">BPMN</a><a href="https://xexeo.github.io/ModelTeX-uml/">UML</a><a href="https://xexeo.github.io/ModelTeX-er/">ER</a><a href="https://xexeo.github.io/ModelTeX-dfd/">DFD</a><a href="https://xexeo.github.io/ModelTeX-idef/">IDEF</a><a href="https://xexeo.github.io/ModelTeX-pertcpm/">PERT/CPM</a><a href="https://xexeo.github.io/ModelTeX-aris/">ARIS</a><a href="https://xexeo.github.io/ModelTeX-organogram/">Organogram</a><a href="https://xexeo.github.io/ModelTeX-archimate/">ArchiMate</a></span></div></div>
   <header class="site-header">
     <div class="wrap nav">
       <a class="nav-brand" href="./">
-        <img src="favicon.svg" alt="dfd-magic icon">
-        <span>dfd<span class="suffix">-magic</span></span>
+        <img src="favicon.svg" alt="modeltex-dfd icon">
+        <span>ModelTeX<span class="suffix">-dfd</span></span>
       </a>
       <nav class="nav-links">
         <a href="#overview">Overview</a>
+        <a href="#examples">Examples</a>
         <a href="#languages">Languages</a>
         <a href="#install">Install</a>
         <a href="#family">Family</a>
-        <a class="nav-hub" href="https://xexeo.github.io/modeltex/">ModelTeX</a>
-        <a href="https://github.com/xexeo/dfd-magic" rel="noopener" target="_blank">GitHub ↗</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+        <a href="https://github.com/xexeo/ModelTeX-dfd" rel="noopener" target="_blank">GitHub ↗</a>
         <span class="lang-switch" aria-label="Language">
-          <a href="./" aria-current="page">EN</a>
-          <a href="pt/">PT-BR</a>
+          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
+          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
         </span>
       </nav>
     </div>
@@ -37,18 +39,19 @@
     <section class="hero">
       <div class="wrap">
         <div class="hero-logo-wrap">
-          <img class="hero-logo" src="logo.png" alt="dfd-magic logo">
+          <img class="hero-logo" src="logo.png" alt="modeltex-dfd logo">
         </div>
         <div class="badges">
-          <span class="badge wip">Work in Progress</span>
+          <span class="badge stable">v0.2.0</span>
           <span class="badge neutral">LaTeX / TikZ</span>
           <span class="badge neutral">LPPL 1.3c</span>
         </div>
         <h1>Data flow diagrams for LaTeX, drawn with TikZ</h1>
-        <p class="lead">Model processes, data stores, external entities and data flows using Gane & Sarson or Yourdon/DeMarco notations, with curved arrows enabled by default.</p>
+        <p class="lead">Model processes, data stores, external entities, control processes, and data/control flows using Gane &amp; Sarson or Yourdon/DeMarco notations, with curved arrows enabled by default.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/xexeo/dfd-magic" rel="noopener" target="_blank">Source on GitHub ↗</a>
-          <a class="btn btn-secondary" href="https://xexeo.github.io/modeltex/">ModelTeX Catalog ↗</a>
+          <a class="btn btn-primary" href="manual.pdf">Manual (PDF)</a>
+          <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-dfd" rel="noopener" target="_blank">Source on GitHub ↗</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX Catalog ↗</a>
         </div>
       </div>
     </section>
@@ -56,17 +59,17 @@
     <section class="alt" id="overview">
       <div class="wrap">
         <h2 class="sec-title">What it is</h2>
-        <p class="sec-sub">Part of the ModelTeX family, sharing nodes, links, routing and arrow-label positioning from base-magic.</p>
+        <p class="sec-sub">Part of the ModelTeX family, sharing nodes, links, routing and arrow-label positioning from modeltex-base.</p>
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">Notations</span>
-            <h3>Gane & Sarson and Yourdon</h3>
-            <p>Classic structured analysis notations for context diagrams (Level 0) and leveled functional decompositions.</p>
+            <h3>Gane &amp; Sarson and Yourdon</h3>
+            <p>Classic structured analysis notations for context diagrams (Level 0), leveled decompositions, duplicate markers, location footers, and Ward–Mellor control flows.</p>
           </article>
           <article class="card">
             <span class="pill-tag">Routing</span>
             <h3>Curved flows by default</h3>
-            <p>Inherits <code>base-magic</code> routing with smooth curved data-flow arrows as the default style, plus straight and orthogonal options.</p>
+            <p>Inherits <code>modeltex-base</code> routing with smooth curved data-flow arrows as the default style, plus straight, orthogonal, and bidirectional options.</p>
           </article>
           <article class="card">
             <span class="pill-tag">Labels</span>
@@ -77,10 +80,34 @@
       </div>
     </section>
 
-    <section id="languages">
+    <section id="examples">
+      <div class="wrap">
+        <h2 class="sec-title">Rendered examples</h2>
+        <p class="sec-sub">Compiled directly from <code>examples/ex-context.tex</code>, <code>examples/ex-gane.tex</code>, and <code>examples/ex-yourdon.tex</code> with LuaLaTeX.</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Context (Level 0)</span>
+            <h3>System context diagram</h3>
+            <figure style="margin:12px 0 0;"><img src="ex-context.png" alt="Context diagram example" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Gane &amp; Sarson</span>
+            <h3>Duplicate marks &amp; locations</h3>
+            <figure style="margin:12px 0 0;"><img src="ex-gane.png" alt="Gane and Sarson DFD example" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Yourdon / Ward–Mellor</span>
+            <h3>Control processes &amp; flows</h3>
+            <figure style="margin:12px 0 0;"><img src="ex-yourdon.png" alt="Yourdon and Ward-Mellor DFD example" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="languages">
       <div class="wrap">
         <h2 class="sec-title">Two-language architecture</h2>
-        <p class="sec-sub">Like every package in the ModelTeX family, <code>dfd-magic</code> separates concise modeling commands from reusable TikZ styles.</p>
+        <p class="sec-sub">Like every package in the ModelTeX family, <code>modeltex-dfd</code> separates concise modeling commands from reusable TikZ styles.</p>
         <div class="cards-2">
           <article class="card">
             <span class="pill-tag">Layer 1</span>
@@ -96,37 +123,37 @@
       </div>
     </section>
 
-    <section class="alt" id="install">
+    <section id="install">
       <div class="wrap">
-        <h2 class="sec-title">Install & source</h2>
-        <p class="sec-sub">Everything comes from one literate source, <code>dfd-magic.dtx</code>. Run <code>latex dfd-magic.ins</code> to generate <code>dfd-magic.sty</code>, and <code>lualatex dfd-magic.dtx</code> to typeset the manual. Requires <code>base-magic</code>. License: LPPL 1.3c.</p>
-        <pre><code>latex dfd-magic.ins
-lualatex dfd-magic.dtx</code></pre>
+        <h2 class="sec-title">Install &amp; source</h2>
+        <p class="sec-sub">Everything comes from one literate source, <code>modeltex-dfd.dtx</code>. Run <code>latex modeltex-dfd.ins</code> to generate <code>modeltex-dfd.sty</code>, and <code>lualatex modeltex-dfd.dtx</code> to typeset the manual. Requires <code>modeltex-base</code>. License: LPPL 1.3c.</p>
+        <pre><code>latex modeltex-dfd.ins
+lualatex modeltex-dfd.dtx</code></pre>
       </div>
     </section>
 
-    <section id="family">
+    <section class="alt" id="family">
       <div class="wrap">
         <h2 class="sec-title">The ModelTeX family</h2>
-        <p class="sec-sub">All packages share the same visual design language and the common <code>base-magic</code> core.</p>
+        <p class="sec-sub">All packages share the same visual design language and the common <code>modeltex-base</code> core.</p>
         <div class="family-pills">
-          <a class="family-pill hub" href="https://xexeo.github.io/modeltex/">ModelTeX</a>
-          <a class="family-pill" href="https://xexeo.github.io/uml-magic/">uml-magic</a>
-          <a class="family-pill" href="https://xexeo.github.io/bpmnx/">bpmnx</a>
-          <a class="family-pill" href="https://xexeo.github.io/base-magic/">base-magic</a>
-          <a class="family-pill" href="https://xexeo.github.io/er-magic/">er-magic</a>
-          <a class="family-pill" href="https://xexeo.github.io/idef-magic/">idef-magic</a>
-          <a class="family-pill" href="https://xexeo.github.io/pertcpm-magic/">pertcpm-magic</a>
-          <a class="family-pill" href="https://xexeo.github.io/aris-magic/">aris-magic</a>
-          <a class="family-pill" href="https://xexeo.github.io/organograma-magic/">organograma-magic</a>
-          <a class="family-pill" href="https://xexeo.github.io/archmate-magic/">archmate-magic</a>
+          <a class="family-pill hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+          <a class="family-pill" href="https://xexeo.github.io/ModelTeX-uml/">modeltex-uml</a>
+          <a class="family-pill" href="https://xexeo.github.io/ModelTeX-bpmn/">modeltex-bpmn</a>
+          <a class="family-pill" href="https://xexeo.github.io/ModelTeX-base/">modeltex-base</a>
+          <a class="family-pill" href="https://xexeo.github.io/ModelTeX-er/">modeltex-er</a>
+          <a class="family-pill" href="https://xexeo.github.io/ModelTeX-idef/">modeltex-idef</a>
+          <a class="family-pill" href="https://xexeo.github.io/ModelTeX-pertcpm/">modeltex-pertcpm</a>
+          <a class="family-pill" href="https://xexeo.github.io/ModelTeX-aris/">modeltex-aris</a>
+          <a class="family-pill" href="https://xexeo.github.io/ModelTeX-organogram/">modeltex-organogram</a>
+          <a class="family-pill" href="https://xexeo.github.io/ModelTeX-archimate/">modeltex-archimate</a>
         </div>
       </div>
     </section>
   </main>
 
   <div class="ai-note">
-    <div class="wrap">By Geraldo Xexéo (PESC/COPPE/UFRJ). Declaration of AI use: package scaffold written by Claude Sonnet 5.5 through Claude Code (2026-12-19); bilingual web page redesigned with AI assistance; human review pending.</div>
+    <div class="wrap">By Geraldo Xexéo (PESC/COPPE/UFRJ). Declaration of AI use: package scaffold written by Claude Sonnet 5.5 through Claude Code (2026-12-19); v0.2.0 extensions, examples, and bilingual documentation updated with Antigravity (2026-12-19); human review pending.</div>
   </div>
 
   <script src="https://xexeo.github.io/assets/footer.js" defer></script>

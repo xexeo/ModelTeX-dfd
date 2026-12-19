@@ -1,12 +1,12 @@
-![dfd-magic logo](logo.png)
+![modeltex-dfd logo](logo.png)
 
-# dfd-magic - Data flow diagrams with TikZ
+# modeltex-dfd - Data flow diagrams with TikZ
 
-Gane & Sarson and Yourdon notations, curved arrows by default. Part of the *-magic* family of diagram packages (bpmnx, uml-magic, base-magic, ...); it uses [base-magic](https://github.com/xexeo/base-magic) for what every package does the same way: nodes, links, routing (straight, curved, orthogonal) and the label keys `label pos`, `label at`, `label align`, `label rotate`.
+Gane & Sarson and Yourdon notations, curved arrows by default. Part of the ModelTeX family of diagram packages (modeltex-bpmn, modeltex-uml, modeltex-base, ...); it uses [modeltex-base](https://github.com/xexeo/ModelTeX-base) for what every package does the same way: nodes, links, routing (straight, curved, orthogonal) and the label keys `label pos`, `label at`, `label align`, `label rotate`.
 
-Status: v0.1.0. Two notations, Yourdon (DeMarco) and Gane & Sarson; arrows are curved by default.
+Status: v0.2.0. Two notations, Yourdon/DeMarco (including Ward–Mellor control processes and control flows) and Gane & Sarson (with `location=` footers and `duplicate` markers); bidirectional flows; arrows are curved by default.
 
-Web site: https://xexeo.github.io/dfd-magic/
+Web site: https://xexeo.github.io/ModelTeX-dfd/
 
 Every diagram has two languages: an **easy language** (short commands) and a **TikZ language** (styles and macros on which the easy one is built).
 
@@ -43,15 +43,28 @@ Gane & Sarson notation, with right-angle flows and anchors (`ex-gane.tex`):
 
 ## Languages
 
-* **Easy language:** `dfd` (keys `notation=yourdon|gane`, `store shape=open|rounded`), `\External`, `\Process`, `\Store` (keys `at`, `number`, `color`, any TikZ key) and `\Flow` (keys `route`, `bend`, `label pos/at/align/rotate`).
-* **TikZ language:** the node styles `dfd external`, `dfd yourdon process`, `dfd yourdon store`, `dfd rounded store`, `dfd gane process`, `dfd gane store`; every element is a TikZ node with the given id, so `id.west` anchors work in `\Flow` and in any TikZ code.
+* **Easy language:** `dfd` (keys `notation=yourdon|gane`, `store shape=open|rounded`), `\External` (keys `at`, `duplicate`, `color`), `\Process` (keys `at`, `number`, `location`, `color`), `\ControlProcess` (Ward–Mellor dashed), `\Store` (keys `at`, `number`, `duplicate`, `color`), and `\Flow` (keys `route`, `bend`, `bidirectional`, `control`, `label pos/at/align/rotate`).
+* **TikZ language:** the node styles `dfd external`, `dfd yourdon process`, `dfd control process`, `dfd yourdon store`, `dfd rounded store`, `dfd gane process`, `dfd gane store`, and flow styles `dfd flow`, `dfd bidir flow`, `dfd control flow`; every element is a TikZ node with the given id, so `id.west` anchors work in `\Flow` and in any TikZ code.
 
 ## Source
 
-Everything comes from `dfd-magic.dtx` (literate program). `dfd-magic.ins` is written by hand; `latex dfd-magic.ins` generates `dfd-magic.sty`, and `lualatex dfd-magic.dtx` typesets the manual.
+Everything comes from `modeltex-dfd.dtx` (literate program). `modeltex-dfd.ins` is written by hand; `latex modeltex-dfd.ins` generates `modeltex-dfd.sty`, and `lualatex modeltex-dfd.dtx` typesets the manual.
+
+## Roadmap to 1.0
+
+Version plan for this package (each step is a tagged release; the version number grows by 0.0.1 for fixes between steps):
+
+- **0.2**: hierarchical process numbering and levels (context diagram, level 0, level 1)
+- **0.3**: bidirectional flows and multi-segment flows
+- **0.4**: data-dictionary helpers
+- **0.5**: SSADM variant and the Yourdon open store tested in books
+- **0.6**: complete manual and examples
+- **0.7**: test matrix: pdfLaTeX, LuaLaTeX, MiKTeX
+- **0.9**: API freeze
+- **1.0**: stable release
 
 ## Declaration of AI use
 
-This package was written by Claude Sonnet 5.5 (claude-sonnet-5-5) through Claude Code, 2026-12-19; human review pending.
+This package scaffold was written by Claude Sonnet 5.5 (claude-sonnet-5-5) through Claude Code, 2026-12-19; v0.2.0 extensions, examples, and documentation were completed by Antigravity, 2026-12-19; human review pending.
 
 License: LPPL 1.3c.
