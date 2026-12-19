@@ -12,9 +12,66 @@
 %% GENERATED FILE: do not edit; change dfd-magic.dtx instead.
 %% 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{dfd-magic}[2026/12/19 v0.0.1 Data flow diagrams with TikZ (work in progress)]
+\ProvidesPackage{dfd-magic}[2026/12/19 v0.1.0 Data flow diagrams (Yourdon, Gane and Sarson) with TikZ]
 \RequirePackage{base-magic}
 \bmagicDefaultRoute{curved}
+\def\dfd@num{}
+\tikzset{
+  dfd external/.style={bmagic node,minimum width=2.4cm,minimum height=1.5cm,font=\small,text width=2cm},
+  dfd yourdon process/.style={bmagic node,circle,minimum size=2.4cm,text width=1.9cm,inner sep=1pt,font=\small},
+  dfd yourdon store/.style={bmagic node,draw=none,minimum width=3cm,minimum height=.9cm,font=\small,
+    path picture={\draw (path picture bounding box.north west) -- (path picture bounding box.north east)
+                        (path picture bounding box.south west) -- (path picture bounding box.south east);}},
+  dfd rounded store/.style={bmagic node,rounded corners=4pt,minimum width=3cm,minimum height=.9cm,font=\small},
+  dfd gane process/.style={bmagic node,rounded corners=5pt,minimum width=3.2cm,minimum height=1.7cm,text width=2.7cm,font=\small,
+    path picture={
+      \draw ([yshift=-.55cm]path picture bounding box.north west) -- ([yshift=-.55cm]path picture bounding box.north east);
+      \draw ([xshift=.8cm]path picture bounding box.north west) -- ([xshift=.8cm,yshift=-.55cm]path picture bounding box.north west);
+      \node[font=\scriptsize\bfseries] at ([xshift=.4cm,yshift=-.275cm]path picture bounding box.north west) {\dfd@num};}},
+  dfd gane store/.style={bmagic node,draw=none,minimum width=3.2cm,minimum height=.9cm,font=\small,
+    path picture={
+      \fill[gray!35] (path picture bounding box.north west) rectangle ([xshift=.7cm]path picture bounding box.south west);
+      \draw (path picture bounding box.north west) -- (path picture bounding box.north east)
+            (path picture bounding box.south west) -- (path picture bounding box.south east)
+            (path picture bounding box.north west) -- (path picture bounding box.south west)
+            ([xshift=.7cm]path picture bounding box.north west) -- ([xshift=.7cm]path picture bounding box.south west);
+      \node[font=\scriptsize\bfseries] at ([xshift=.35cm]path picture bounding box.west) {\dfd@num};}}}
+\def\dfd@notation{yourdon}\def\dfd@storeshape{open}
+\pgfqkeys{/dfd/diagram}{notation/.store in=\dfd@notation,store shape/.store in=\dfd@storeshape}
+\pgfqkeys{/dfd/node}{at/.store in=\dfd@at,number/.store in=\dfd@numkey,
+  color/.code={\def\dfd@col{#1}},
+  .unknown/.code={\expandafter\def\expandafter\dfd@rest\expandafter{\dfd@rest,\pgfkeyscurrentname=#1}}}
+\pgfqkeys{/dfd/flow}{route/.code={\edef\dfd@frt{\dfd@frt route=#1,}},
+  bend/.code={\edef\dfd@frt{\dfd@frt bend=#1,}},
+  .unknown/.code={\expandafter\def\expandafter\dfd@frest\expandafter{\dfd@frest,\pgfkeyscurrentname=#1}}}
+\bmagicLabelInstall{/dfd/flow}
+\newenvironment{dfd}[1][]{\begingroup\pgfqkeys{/dfd/diagram}{#1}\tikzpicture}{\endtikzpicture\endgroup}
+\def\dfd@mk#1#2#3#4#5{%
+  \begingroup
+  \def\dfd@at{}\def\dfd@numkey{}\def\dfd@col{}\def\dfd@rest{}%
+  \pgfqkeys{/dfd/node}{#2}%
+  \let\dfd@num\dfd@numkey
+  \edef\dfd@txt{\ifx\dfd@numkey\@empty\else\ifnum#5=1 {\noexpand\scriptsize\noexpand\bfseries\dfd@numkey}\noexpand\\\fi\fi
+    \unexpanded{#4}}%
+  \edef\dfd@do{\noexpand\node[#1\ifx\dfd@col\@empty\else,fill=\dfd@col\fi\unexpanded\expandafter{\dfd@rest}] (#3)
+    \ifx\dfd@at\@empty\else at \dfd@at\fi {\unexpanded\expandafter{\dfd@txt}};}%
+  \dfd@do
+  \endgroup}
+\newcommand\External[3][]{\dfd@mk{dfd external}{#1}{#2}{#3}{0}}
+\newcommand\Process[3][]{%
+  \def\dfd@pst{dfd \dfd@notation\space process}\dfd@mk{\dfd@pst}{#1}{#2}{#3}{\ifx\dfd@notation\dfd@yourdon 1\else 0\fi}}
+\def\dfd@yourdon{yourdon}\def\dfd@gane{gane}
+\newcommand\Store[3][]{%
+  \ifx\dfd@notation\dfd@gane\def\dfd@sst{dfd gane store}\def\dfd@sn{0}%
+  \else\def\dfd@sn{0}\def\dfd@sst{dfd yourdon store}\def\dfd@rd{rounded}\ifx\dfd@storeshape\dfd@rd\def\dfd@sst{dfd rounded store}\fi\fi
+  \dfd@mk{\dfd@sst}{#1}{#2}{\ifx\dfd@notation\dfd@gane\hspace*{.7cm}\fi #3}{\dfd@sn}}
+\newcommand\Flow[4][]{%
+  \begingroup
+  \bmagicLabelReset\def\dfd@frt{}\def\dfd@frest{}%
+  \pgfqkeys{/dfd/flow}{#1}%
+  \edef\dfd@lo{\dfd@frt style={\dfd@frest}}%
+  \expandafter\bmagicLink\expandafter[\dfd@lo]{#2}{#3}{#4}%
+  \endgroup}
 \endinput
 %%
 %% End of file `dfd-magic.sty'.
