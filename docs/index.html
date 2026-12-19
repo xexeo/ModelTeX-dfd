@@ -42,12 +42,12 @@
           <img class="hero-logo" src="logo.png" alt="modeltex-dfd logo">
         </div>
         <div class="badges">
-          <span class="badge stable">v0.2.0</span>
+          <span class="badge stable">v1.0.0</span>
           <span class="badge neutral">LaTeX / TikZ</span>
           <span class="badge neutral">LPPL 1.3c</span>
         </div>
         <h1>Data flow diagrams for LaTeX, drawn with TikZ</h1>
-        <p class="lead">Model processes, data stores, external entities, control processes, and data/control flows using Gane &amp; Sarson or Yourdon/DeMarco notations, with curved arrows enabled by default.</p>
+        <p class="lead">Model processes, data stores, external entities, Ward–Mellor control processes, and data dictionaries using Yourdon/DeMarco, Gane &amp; Sarson, or SSADM notations, with curved arrows enabled by default.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="manual.pdf">Manual (PDF)</a>
           <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-dfd" rel="noopener" target="_blank">Source on GitHub ↗</a>
@@ -63,18 +63,18 @@
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">Notations</span>
-            <h3>Gane &amp; Sarson and Yourdon</h3>
-            <p>Classic structured analysis notations for context diagrams (Level 0), leveled decompositions, duplicate markers, location footers, and Ward–Mellor control flows.</p>
+            <h3>Yourdon, Gane &amp; Sarson, SSADM</h3>
+            <p>All three classical structured-analysis notations for context diagrams, hierarchical auto-numbered decompositions, duplicate markers, location headers/footers, and Ward–Mellor control/continuous flows.</p>
           </article>
           <article class="card">
             <span class="pill-tag">Routing</span>
-            <h3>Curved flows by default</h3>
-            <p>Inherits <code>modeltex-base</code> routing with smooth curved data-flow arrows as the default style, plus straight, orthogonal, and bidirectional options.</p>
+            <h3>Curved &amp; multi-segment flows</h3>
+            <p>Inherits <code>modeltex-base</code> routing with smooth curved arrows by default, plus <code>straight</code>, <code>hv</code>, <code>vh</code>, <code>hvh</code>, <code>vhv</code>, <code>via=</code>, and <code>bidirectional</code> Stealth arrows.</p>
           </article>
           <article class="card">
-            <span class="pill-tag">Labels</span>
-            <h3>Clean arrow labels</h3>
-            <p>Precise label placement with <code>label pos</code>, <code>label at</code>, <code>label align</code> and <code>label rotate</code> — always without distracting label boxes.</p>
+            <span class="pill-tag">Data Dictionary</span>
+            <h3>BNF dictionary helpers</h3>
+            <p>Typeset aligned DeMarco/Yourdon data dictionaries with <code>datadictionary</code>, <code>\DDEntry</code>, <code>\DDOptional</code>, <code>\DDRepeat</code>, <code>\DDEither</code>, and <code>\DDComment</code>.</p>
           </article>
         </div>
       </div>
@@ -83,7 +83,7 @@
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Rendered examples</h2>
-        <p class="sec-sub">Compiled directly from <code>examples/ex-context.tex</code>, <code>examples/ex-gane.tex</code>, and <code>examples/ex-yourdon.tex</code> with LuaLaTeX.</p>
+        <p class="sec-sub">Compiled directly from the standalone LaTeX sources in <code>examples/</code> with LuaLaTeX (verified on both pdfLaTeX and LuaLaTeX).</p>
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">Context (Level 0)</span>
@@ -99,6 +99,18 @@
             <span class="pill-tag">Yourdon / Ward–Mellor</span>
             <h3>Control processes &amp; flows</h3>
             <figure style="margin:12px 0 0;"><img src="ex-yourdon.png" alt="Yourdon and Ward-Mellor DFD example" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+          </article>
+        </div>
+        <div class="cards-2" style="margin-top:24px;">
+          <article class="card">
+            <span class="pill-tag">SSADM v4</span>
+            <h3>Auto-numbered Level 1 &amp; multi-segment flows</h3>
+            <figure style="margin:12px 0 0;"><img src="ex-ssadm.png" alt="SSADM DFD example with hierarchical auto-numbering and multi-segment flows" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Data Dictionary</span>
+            <h3>DeMarco/Yourdon BNF definitions</h3>
+            <figure style="margin:12px 0 0;"><img src="ex-datadict.png" alt="Data dictionary BNF table example" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
           </article>
         </div>
       </div>

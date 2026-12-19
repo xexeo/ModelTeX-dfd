@@ -4,7 +4,7 @@
 
 Gane & Sarson and Yourdon notations, curved arrows by default. Part of the ModelTeX family of diagram packages (modeltex-bpmn, modeltex-uml, modeltex-base, ...); it uses [modeltex-base](https://github.com/xexeo/ModelTeX-base) for what every package does the same way: nodes, links, routing (straight, curved, orthogonal) and the label keys `label pos`, `label at`, `label align`, `label rotate`.
 
-Status: v0.2.0. Two notations, Yourdon/DeMarco (including Ward–Mellor control processes and control flows) and Gane & Sarson (with `location=` footers and `duplicate` markers); bidirectional flows; arrows are curved by default.
+Status: v1.0.0. Three notations — Yourdon/DeMarco (including Ward–Mellor control processes, control flows, and continuous flows), Gane & Sarson (with `location=` footers and `duplicate` markers), and SSADM v4 — plus hierarchical auto-numbering (`parent=`, `level=`, `auto number`), multi-segment flows (`hvh`, `vhv`, `via=`), bidirectional Stealth arrows, and DeMarco/Yourdon data-dictionary helpers (`datadictionary`, `\DDEntry`). Verified on both pdfLaTeX and LuaLaTeX.
 
 Web site: https://xexeo.github.io/ModelTeX-dfd/
 
@@ -43,8 +43,8 @@ Gane & Sarson notation, with right-angle flows and anchors (`ex-gane.tex`):
 
 ## Languages
 
-* **Easy language:** `dfd` (keys `notation=yourdon|gane`, `store shape=open|rounded`), `\External` (keys `at`, `duplicate`, `color`), `\Process` (keys `at`, `number`, `location`, `color`), `\ControlProcess` (Ward–Mellor dashed), `\Store` (keys `at`, `number`, `duplicate`, `color`), and `\Flow` (keys `route`, `bend`, `bidirectional`, `control`, `label pos/at/align/rotate`).
-* **TikZ language:** the node styles `dfd external`, `dfd yourdon process`, `dfd control process`, `dfd yourdon store`, `dfd rounded store`, `dfd gane process`, `dfd gane store`, and flow styles `dfd flow`, `dfd bidir flow`, `dfd control flow`; every element is a TikZ node with the given id, so `id.west` anchors work in `\Flow` and in any TikZ code.
+* **Easy language:** `dfd` (keys `notation=yourdon|gane|ssadm`, `store shape=open|rounded`, `level=`, `parent=`, `auto number`), `\External` (keys `at`, `number`, `duplicate`, `color`), `\Process` (keys `at`, `number`, `location`, `color`), `\ControlProcess` (Ward–Mellor dashed), `\Store` (keys `at`, `number`, `duplicate`, `color`), `\Flow` (keys `route=straight|curved|hv|vh|hvh|vhv`, `bend`, `turn`, `via`, `bidirectional`, `control`, `continuous`, `label pos/at/align/rotate`), and `datadictionary` (`\DDEntry`, `\DDOptional`, `\DDRepeat`, `\DDEither`, `\DDComment`).
+* **TikZ language:** `dfd external`, `dfd ssadm external`, `dfd yourdon process`, `dfd yourdon control`, `dfd yourdon store`, `dfd rounded store`, `dfd gane process`, `dfd gane control`, `dfd gane store`, `dfd ssadm process`, `dfd ssadm control`, `dfd ssadm store`, and flow styles `dfd flow`, `dfd bidir flow`, `dfd control flow`, `dfd continuous flow`; every element is a TikZ node with the given id, so `id.west` anchors work in `\Flow` and in any TikZ code.
 
 ## Source
 

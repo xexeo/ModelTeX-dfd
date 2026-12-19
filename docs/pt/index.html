@@ -42,12 +42,12 @@
           <img class="hero-logo" src="../logo.png" alt="modeltex-dfd logo">
         </div>
         <div class="badges">
-          <span class="badge stable">v0.2.0</span>
+          <span class="badge stable">v1.0.0</span>
           <span class="badge neutral">LaTeX / TikZ</span>
           <span class="badge neutral">LPPL 1.3c</span>
         </div>
         <h1>Diagramas de fluxo de dados para LaTeX, desenhados com TikZ</h1>
-        <p class="lead">Modele processos, depósitos de dados, entidades externas, processos de controle e fluxos nas notações Gane &amp; Sarson ou Yourdon/DeMarco, com setas curvas habilitadas por padrão.</p>
+        <p class="lead">Modele processos, depósitos de dados, entidades externas, processos de controle Ward–Mellor e dicionários de dados nas notações Yourdon/DeMarco, Gane &amp; Sarson ou SSADM, com setas curvas por padrão.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="../manual.pdf">Manual (PDF)</a>
           <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-dfd" rel="noopener" target="_blank">Código no GitHub ↗</a>
@@ -63,18 +63,18 @@
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">Notações</span>
-            <h3>Gane &amp; Sarson e Yourdon</h3>
-            <p>Notações clássicas da análise estruturada para diagramas de contexto (Nível 0), decomposições em níveis, marcas de duplicação, rodapés de local e fluxos de controle Ward–Mellor.</p>
+            <h3>Yourdon, Gane &amp; Sarson e SSADM</h3>
+            <p>As três notações clássicas da análise estruturada para diagramas de contexto, decomposições hierárquicas com numeração automática, marcas de duplicação, locais e fluxos Ward–Mellor.</p>
           </article>
           <article class="card">
             <span class="pill-tag">Roteamento</span>
-            <h3>Fluxos curvos por padrão</h3>
-            <p>Herda o roteamento do <code>modeltex-base</code> com setas curvas suaves como padrão, além das opções retas, ortogonais e bidirecionais.</p>
+            <h3>Fluxos curvos e multi-segmento</h3>
+            <p>Herda o roteamento do <code>modeltex-base</code> com setas curvas por padrão, além de <code>straight</code>, <code>hv</code>, <code>vh</code>, <code>hvh</code>, <code>vhv</code>, <code>via=</code> e setas bidirecionais Stealth.</p>
           </article>
           <article class="card">
-            <span class="pill-tag">Rótulos</span>
-            <h3>Rótulos limpos nas setas</h3>
-            <p>Posicionamento preciso com <code>label pos</code>, <code>label at</code>, <code>label align</code> e <code>label rotate</code> — sempre sem caixas de fundo.</p>
+            <span class="pill-tag">Dicionário de Dados</span>
+            <h3>Comandos BNF integrados</h3>
+            <p>Componha dicionários de dados no padrão DeMarco/Yourdon com <code>datadictionary</code>, <code>\DDEntry</code>, <code>\DDOptional</code>, <code>\DDRepeat</code>, <code>\DDEither</code> e <code>\DDComment</code>.</p>
           </article>
         </div>
       </div>
@@ -83,7 +83,7 @@
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Exemplos renderizados</h2>
-        <p class="sec-sub">Compilados diretamente de <code>examples/ex-context.tex</code>, <code>examples/ex-gane.tex</code> e <code>examples/ex-yourdon.tex</code> com LuaLaTeX.</p>
+        <p class="sec-sub">Compilados diretamente dos fontes em <code>examples/</code> com LuaLaTeX (verificados em pdfLaTeX e LuaLaTeX).</p>
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">Contexto (Nível 0)</span>
@@ -99,6 +99,18 @@
             <span class="pill-tag">Yourdon / Ward–Mellor</span>
             <h3>Processos e fluxos de controle</h3>
             <figure style="margin:12px 0 0;"><img src="../ex-yourdon.png" alt="Exemplo de DFD Yourdon e Ward-Mellor" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+          </article>
+        </div>
+        <div class="cards-2" style="margin-top:24px;">
+          <article class="card">
+            <span class="pill-tag">SSADM v4</span>
+            <h3>Nível 1 autonumerado e fluxos multi-segmento</h3>
+            <figure style="margin:12px 0 0;"><img src="../ex-ssadm.png" alt="Exemplo de DFD SSADM com numeração hierárquica automática e fluxos multi-segmento" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Dicionário de Dados</span>
+            <h3>Definições BNF (DeMarco/Yourdon)</h3>
+            <figure style="margin:12px 0 0;"><img src="../ex-datadict.png" alt="Exemplo de tabela de dicionário de dados BNF" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
           </article>
         </div>
       </div>

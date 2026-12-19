@@ -1,0 +1,19 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{modeltex-dfd}
+\begin{document}
+\begin{dfd}[notation=ssadm,parent=1,auto number]
+  \External[at={(0,4.8)},number=a,color=yellow!18]{cust}{Customer}
+  \Process[at={(5.6,4.8)},location=Sales Desk,color=blue!7]{val}{Validate Order}
+  \Process[at={(11.8,4.8)},location=Warehouse,color=blue!7]{pick}{Allocate Stock}
+  \Process[at={(6.8,0.8)},location=Billing,color=blue!7]{inv}{Issue Invoice}
+  \Store[at={(1.2,0.8)},number=D1,color=green!10]{ord}{Orders}
+  \Store[at={(11.8,0.8)},number=M1,duplicate,color=orange!12]{invlog}{Stock Ledger}
+
+  \Flow[route=straight,label pos=n]{cust}{val}{Order Form}
+  \Flow[route=straight,label pos=n]{val}{pick}{Approved Order}
+  \Flow[route=vhv,turn=0.48,label pos=n]{val.south}{ord.north}{New Order}
+  \Flow[route=straight,bidirectional,label pos=e]{pick.south}{invlog.north}{Stock Update}
+  \Flow[route=vhv,turn=0.48,label pos=n]{pick.230}{inv.north}{Dispatch Note}
+  \Flow[route=straight,label pos=s]{inv.west}{ord.east}{Invoice Ref}
+\end{dfd}
+\end{document}

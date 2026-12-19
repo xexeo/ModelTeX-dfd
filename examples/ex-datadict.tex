@@ -1,0 +1,14 @@
+\documentclass[border=10pt,varwidth=14cm]{standalone}
+\usepackage{modeltex-dfd}
+\begin{document}
+\begin{center}
+\textbf{\large Level 1 Data Dictionary --- Order Management}\\[6pt]
+\begin{datadictionary}
+  \DDEntry{Order\_Form}{Customer\_ID + Order\_Date + \DDRepeat[1..*]{Order\_Line} + \DDOptional{Promo\_Code}}
+  \DDEntry{Order\_Line}{Product\_SKU + Quantity + Unit\_Price}
+  \DDEntry{Payment\_Method}{\DDEither{Credit\_Card, Bank\_Transfer, PIX}}
+  \DDEntry{Order\_Status}{\DDEither{Pending, Approved, Shipped, Cancelled}}
+  \DDEntry{Stock\_Update}{Product\_SKU + Delta\_Qty + \DDComment{negative on reservation}}
+\end{datadictionary}
+\end{center}
+\end{document}

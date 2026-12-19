@@ -22,27 +22,31 @@
 % \fi
 %
 % \GetFileInfo{modeltex-dfd.sty}
-% \title{The \textsf{modeltex-dfd} package\\\large version 0.2.0}
+% \title{The \textsf{modeltex-dfd} package\\\large version 1.0.0}
 % \author{Geraldo Xexéo\\ Programa de Engenharia de Sistemas e Computação, COPPE\\ Universidade Federal do Rio de Janeiro}
 % \date{19 December 2026}
 % \maketitle
 %
 % \begin{abstract}\noindent
-% Data flow diagrams (DFD) in two classical notations---Yourdon/DeMarco and Gane \& Sarson---plus
-% Ward--Mellor real-time control extensions, with curved arrows by default.
+% Data flow diagrams (DFD) in three classical structured-analysis notations---Yourdon/DeMarco,
+% Gane \& Sarson, and SSADM---plus Ward--Mellor real-time control and continuous-flow extensions,
+% hierarchical process numbering, multi-segment routing, and DeMarco-style data dictionary
+% typesetting. Arrows are curved by default.
 % It provides an \emph{easy language} (\texttt{dfd}, \cs{External}, \cs{Process}, \cs{ControlProcess},
-% \cs{Store}, \cs{Flow}) and a \emph{TikZ language} (the node and edge styles \texttt{dfd external},
-% \texttt{dfd yourdon process}, \texttt{dfd gane process}, \texttt{dfd yourdon store},
-% \texttt{dfd gane store}, \texttt{dfd control flow}, \texttt{dfd bidir flow}).
+% \cs{Store}, \cs{Flow}, \texttt{datadictionary}, \cs{DDEntry}) and a \emph{TikZ language}
+% (\texttt{dfd external}, \texttt{dfd yourdon process}, \texttt{dfd gane process},
+% \texttt{dfd ssadm process}, \texttt{dfd yourdon store}, \texttt{dfd gane store},
+% \texttt{dfd ssadm store}, \texttt{dfd control flow}, \texttt{dfd continuous flow},
+% \texttt{dfd bidir flow}).
 % Shared routing, anchor syntax (\texttt{id.west}), and arrow-label keys (\texttt{label pos},
 % \texttt{label at}, \texttt{label align}, \texttt{label rotate}) come from \textsf{modeltex-base}.
 % \end{abstract}
 %
 % \section{The easy language}
 % \begin{verbatim}
-% \begin{dfd}[notation=gane]
+% \begin{dfd}[notation=gane,parent=1,auto number]
 %   \External[at={(0,3)}]{student}{Student}
-%   \Process[at={(5,3)},number=1,location=Portal]{enroll}{Enroll in Course}
+%   \Process[at={(5,3)},location=Portal]{enroll}{Enroll in Course}
 %   \Store[at={(5,0)},number=D1]{reg}{Enrollments}
 %   \Flow{student}{enroll}{Enrollment Request}
 %   \Flow[bend=18]{enroll}{student}{Confirmation}
@@ -52,8 +56,11 @@
 %
 % \subsection{Environment keys}
 % \begin{itemize}
-%   \item \texttt{notation=yourdon\textbar{}gane} (default: \texttt{yourdon}).
+%   \item \texttt{notation=yourdon\textbar{}gane\textbar{}ssadm} (default: \texttt{yourdon}).
 %   \item \texttt{store shape=open\textbar{}rounded} (Yourdon data store shape; default: \texttt{open}).
+%   \item \texttt{level=context\textbar{}0\textbar{}1\textbar{}...} (optional diagram level metadata; in \texttt{level=context}, \texttt{auto number} assigns \texttt{0} to the first process).
+%   \item \texttt{parent=<prefix>} (hierarchical numbering prefix, e.g.\ \texttt{parent=1} produces \texttt{1.1}, \texttt{1.2}, \dots{} when \texttt{auto number} is enabled).
+%   \item \texttt{auto number} (automatically numbers \cs{Process} nodes that do not pass an explicit \texttt{number=}).
 % \end{itemize}
 %
 % \subsection{Element commands and keys}
@@ -62,28 +69,55 @@
 % \DescribeMacro{\ControlProcess}\cs{ControlProcess}\oarg{keys}\marg{id}\marg{label} draws a dashed control process (Ward--Mellor).
 % \DescribeMacro{\Store}\cs{Store}\oarg{keys}\marg{id}\marg{label} draws a data store.
 %
-% Node keys: \texttt{at=}, \texttt{number=} (process number or store ID such as \texttt{0}, \texttt{1.2}, \texttt{D1}),
-% \texttt{location=} (optional physical location footer in Gane \& Sarson processes),
+% Node keys: \texttt{at=}, \texttt{number=} (process number or store/entity ID such as \texttt{0}, \texttt{1.2}, \texttt{D1}, \texttt{M1}, \texttt{a}),
+% \texttt{location=} (optional physical location footer in Gane \& Sarson or role/location header in SSADM),
 % \texttt{duplicate} (draws the duplicate-entity diagonal corner mark or duplicate-store double left bar),
 % \texttt{color=} (fill color), and any standard TikZ node key.
 %
 % \subsection{Flows}
 % \DescribeMacro{\Flow}\cs{Flow}\oarg{keys}\marg{from}\marg{to}\marg{label} draws a flow between nodes or anchors
 % (e.g.\ \texttt{student.east}).
-% Flow keys: \texttt{route=straight\textbar{}curved\textbar{}hv\textbar{}vh}, \texttt{bend=},
-% \texttt{bidirectional} (double-headed arrow \texttt{<->}), \texttt{control} (dashed control flow),
-% \texttt{label pos=}, \texttt{label at=}, \texttt{label align=}, \texttt{label rotate=}, and any TikZ path key.
+% Flow keys:
+% \begin{itemize}
+%   \item \texttt{route=straight\textbar{}curved\textbar{}hv\textbar{}vh\textbar{}hvh\textbar{}vhv} (default: \texttt{curved}).
+%   \item \texttt{bend=<deg>} (curve angle in degrees for \texttt{route=curved}).
+%   \item \texttt{turn=<frac>} (turn fraction in $[0,1]$ for \texttt{route=hvh} and \texttt{route=vhv}; default \texttt{0.5}).
+%   \item \texttt{via=\{(x,y)\}} (draws a multi-segment path through an explicit intermediate waypoint).
+%   \item \texttt{bidirectional} (double-headed \texttt{Stealth} arrow).
+%   \item \texttt{control} (Ward--Mellor dashed control flow).
+%   \item \texttt{continuous} (Ward--Mellor continuous double-arrowhead flow).
+%   \item \texttt{label pos=}, \texttt{label at=}, \texttt{label align=}, \texttt{label rotate=}, and any TikZ path key.
+% \end{itemize}
+%
+% \subsection{Data dictionary helpers}
+% \DescribeEnv{datadictionary} Typesets a DeMarco/Yourdon structured data dictionary using an aligned two-column layout:
+% \begin{itemize}
+%   \item \DescribeMacro{\DDEntry}\cs{DDEntry}\marg{name}\marg{definition} adds an entry \emph{name} $=$ \emph{definition}.
+%   \item \DescribeMacro{\DDOptional}\cs{DDOptional}\marg{x} formats optional elements as \texttt{(\emph{x})}.
+%   \item \DescribeMacro{\DDRepeat}\cs{DDRepeat}\oarg{min..max}\marg{x} formats iterations as \texttt{\{\emph{x}\}} (with optional bounds).
+%   \item \DescribeMacro{\DDEither}\cs{DDEither}\marg{a, b, ...} formats alternatives as \texttt{[\emph{a} | \emph{b} | \dots]}.
+%   \item \DescribeMacro{\DDComment}\cs{DDComment}\marg{text} formats comments as \texttt{*\emph{text}*}.
+% \end{itemize}
 %
 % \section{Rendered examples}
 % \begin{center}
-% \begin{dfd}[notation=gane]
+% \begin{dfd}[notation=gane,parent=1,auto number]
 %   \External[at={(0,3.2)},color=yellow!25]{stu}{Student}
-%   \Process[at={(5.2,3.2)},number=1,location=Web,color=blue!8]{enr}{Enroll}
+%   \Process[at={(5.2,3.2)},location=Web,color=blue!8]{enr}{Enroll}
 %   \Store[at={(5.2,0.4)},number=D1,color=green!10]{db}{Enrollments}
 %   \Flow[route=hv,label pos=n]{stu.east}{enr.north}{Request}
 %   \Flow[route=hv,label pos=s]{enr.west}{stu.south}{Receipt}
 %   \Flow[route=straight,bidirectional,label pos=e]{enr.south}{db.north}{Record}
 % \end{dfd}
+% \end{center}
+%
+% \medskip
+% \begin{center}
+% \begin{datadictionary}
+%   \DDEntry{Enrollment\_Request}{Student\_ID + Course\_Code + \DDOptional{Priority}}
+%   \DDEntry{Confirmation}{Enrollment\_ID + \DDEither{Confirmed, Waitlisted, Rejected}}
+%   \DDEntry{Enrollments}{\DDRepeat[0..*]{Student\_ID + Course\_Code + Semester}}
+% \end{datadictionary}
 % \end{center}
 %
 % \StopEventually{}
@@ -93,18 +127,19 @@
 % \fi
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-dfd}[2026/12/19 v0.2.0 Data flow diagrams (Yourdon, Gane and Sarson) with TikZ]
+\ProvidesPackage{modeltex-dfd}[2026/12/19 v1.0.0 Data flow diagrams (Yourdon, Gane and Sarson, SSADM) with TikZ]
 \RequirePackage{modeltex-base}
 \modeltexDefaultRoute{curved}
 %    \end{macrocode}
-% Internal state set right before each node is drawn.
+% Internal state set right before each node is drawn, plus automatic numbering counter.
 %    \begin{macrocode}
 \def\dfd@num{}
 \def\dfd@loc{}
 \def\dfd@dup{0}
 \def\dfd@ctrl{0}
+\newcount\dfd@pcount
 %    \end{macrocode}
-% The TikZ language: node and flow styles for Yourdon/DeMarco and Gane \& Sarson.
+% The TikZ language: node and flow styles for Yourdon/DeMarco, Gane \& Sarson, and SSADM.
 %    \begin{macrocode}
 \tikzset{
   dfd external/.style={modeltex node,minimum width=2.4cm,minimum height=1.35cm,font=\small,text width=2cm,
@@ -112,18 +147,31 @@
       \ifnum\dfd@dup=1
         \draw ([xshift=3.8mm]path picture bounding box.north west) -- ([yshift=-3.8mm]path picture bounding box.north west);
       \fi}},
+  dfd ssadm external/.style={modeltex node,minimum width=2.6cm,minimum height=1.35cm,font=\small,text width=2.1cm,
+    path picture={
+      \ifx\dfd@num\@empty\else
+        \node[draw=none,fill=none,minimum width=0pt,minimum height=0pt,text width=,font=\scriptsize\bfseries,anchor=north west,inner sep=3pt] at (path picture bounding box.north west) {\dfd@num};
+      \fi
+      \ifnum\dfd@dup=1
+        \draw ([xshift=3.8mm]path picture bounding box.north west) -- ([yshift=-3.8mm]path picture bounding box.north west);
+      \fi}},
   dfd yourdon process/.style={modeltex node,circle,minimum size=2.35cm,text width=1.85cm,inner sep=1.5pt,font=\small},
   dfd yourdon control/.style={dfd yourdon process,dashed},
-  dfd yourdon store/.style={modeltex node,draw=none,minimum width=3.1cm,minimum height=.92cm,font=\small,
+  dfd yourdon store/.style={modeltex node,draw=none,minimum width=3.2cm,minimum height=.92cm,font=\small,
     path picture={
       \draw (path picture bounding box.north west) -- (path picture bounding box.north east)
             (path picture bounding box.south west) -- (path picture bounding box.south east);
-      \ifx\dfd@num\@empty\else
+      \ifx\dfd@num\@empty
+        \ifnum\dfd@dup=1
+          \draw ([xshift=.14cm]path picture bounding box.north west) -- ([xshift=.14cm]path picture bounding box.south west)
+                ([xshift=.28cm]path picture bounding box.north west) -- ([xshift=.28cm]path picture bounding box.south west);
+        \fi
+      \else
         \draw ([xshift=.65cm]path picture bounding box.north west) -- ([xshift=.65cm]path picture bounding box.south west);
         \node[font=\scriptsize\bfseries] at ([xshift=.325cm]path picture bounding box.west) {\dfd@num};
-      \fi
-      \ifnum\dfd@dup=1
-        \draw ([xshift=.79cm]path picture bounding box.north west) -- ([xshift=.79cm]path picture bounding box.south west);
+        \ifnum\dfd@dup=1
+          \draw ([xshift=.79cm]path picture bounding box.north west) -- ([xshift=.79cm]path picture bounding box.south west);
+        \fi
       \fi}},
   dfd rounded store/.style={modeltex node,rounded corners=4pt,minimum width=3.1cm,minimum height=.92cm,font=\small},
   dfd gane process/.style={modeltex node,rounded corners=5pt,minimum width=3.3cm,minimum height=1.8cm,text width=2.75cm,font=\small,
@@ -136,7 +184,7 @@
         \node[font=\tiny\itshape] at ([yshift=.21cm]path picture bounding box.south) {\dfd@loc};
       \fi}},
   dfd gane control/.style={dfd gane process,dashed},
-  dfd gane store/.style={modeltex node,draw=none,minimum width=3.3cm,minimum height=.92cm,font=\small,
+  dfd gane store/.style={modeltex node,draw=none,minimum width=3.4cm,minimum height=.92cm,font=\small,
     path picture={
       \fill[gray!28] (path picture bounding box.north west) rectangle ([xshift=.72cm]path picture bounding box.south west);
       \draw (path picture bounding box.north west) -- (path picture bounding box.north east)
@@ -147,13 +195,40 @@
         \draw ([xshift=.86cm]path picture bounding box.north west) -- ([xshift=.86cm]path picture bounding box.south west);
       \fi
       \node[font=\scriptsize\bfseries] at ([xshift=.36cm]path picture bounding box.west) {\dfd@num};}},
+  dfd ssadm process/.style={modeltex node,minimum width=3.4cm,minimum height=1.75cm,text width=2.9cm,font=\small,
+    path picture={
+      \draw ([yshift=-.50cm]path picture bounding box.north west) -- ([yshift=-.50cm]path picture bounding box.north east);
+      \draw ([xshift=.82cm]path picture bounding box.north west) -- ([xshift=.82cm,yshift=-.50cm]path picture bounding box.north west);
+      \node[font=\scriptsize\bfseries] at ([xshift=.41cm,yshift=-.25cm]path picture bounding box.north west) {\dfd@num};
+      \ifx\dfd@loc\@empty\else
+        \node[font=\scriptsize\itshape] at ([xshift=.41cm,yshift=-.25cm]path picture bounding box.north) {\dfd@loc};
+      \fi}},
+  dfd ssadm control/.style={dfd ssadm process,dashed},
+  dfd ssadm store/.style={modeltex node,draw=none,minimum width=3.4cm,minimum height=.92cm,font=\small,
+    path picture={
+      \draw (path picture bounding box.north west) -- (path picture bounding box.north east)
+            (path picture bounding box.south west) -- (path picture bounding box.south east)
+            (path picture bounding box.north west) -- (path picture bounding box.south west)
+            ([xshift=.72cm]path picture bounding box.north west) -- ([xshift=.72cm]path picture bounding box.south west);
+      \ifnum\dfd@dup=1
+        \draw ([xshift=.86cm]path picture bounding box.north west) -- ([xshift=.86cm]path picture bounding box.south west);
+      \fi
+      \node[font=\scriptsize\bfseries] at ([xshift=.36cm]path picture bounding box.west) {\dfd@num};}},
+  dfd flow/.style={modeltex link},
   dfd control flow/.style={dashed},
-  dfd bidir flow/.style={<->}}
+  dfd continuous flow/.style={arrows={-{Stealth[length=2.2mm]Stealth[length=2.2mm]}}},
+  dfd bidir flow/.style={arrows={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}}}}
 %    \end{macrocode}
 % Keys of the environment, nodes and flows.
 %    \begin{macrocode}
 \def\dfd@notation{yourdon}\def\dfd@storeshape{open}
-\pgfqkeys{/dfd/diagram}{notation/.store in=\dfd@notation,store shape/.store in=\dfd@storeshape}
+\def\dfd@level{}\def\dfd@parent{}\def\dfd@autonum{0}
+\pgfqkeys{/dfd/diagram}{
+  notation/.store in=\dfd@notation,
+  store shape/.store in=\dfd@storeshape,
+  level/.store in=\dfd@level,
+  parent/.store in=\dfd@parent,
+  auto number/.code={\def\dfd@autonum{1}}}
 \pgfqkeys{/dfd/node}{
   at/.store in=\dfd@at,
   number/.store in=\dfd@numkey,
@@ -162,21 +237,47 @@
   color/.code={\def\dfd@col{#1}},
   .unknown/.code={\expandafter\def\expandafter\dfd@rest\expandafter{\dfd@rest,\pgfkeyscurrentname=#1}}}
 \pgfqkeys{/dfd/flow}{
-  route/.code={\edef\dfd@frt{\dfd@frt route=#1,}},
+  route/.store in=\dfd@froute,
   bend/.code={\edef\dfd@frt{\dfd@frt bend=#1,}},
+  turn/.store in=\dfd@fturn,
+  via/.store in=\dfd@fvia,
   bidirectional/.code={\expandafter\def\expandafter\dfd@frest\expandafter{\dfd@frest,dfd bidir flow}},
   control/.code={\expandafter\def\expandafter\dfd@frest\expandafter{\dfd@frest,dfd control flow}},
+  continuous/.code={\expandafter\def\expandafter\dfd@frest\expandafter{\dfd@frest,dfd continuous flow}},
   .unknown/.code={\expandafter\def\expandafter\dfd@frest\expandafter{\dfd@frest,\pgfkeyscurrentname=#1}}}
 \modeltexLabelInstall{/dfd/flow}
-\newenvironment{dfd}[1][]{\begingroup\pgfqkeys{/dfd/diagram}{#1}\tikzpicture}{\endtikzpicture\endgroup}
+\newenvironment{dfd}[1][]{%
+  \begingroup
+  \def\dfd@notation{yourdon}\def\dfd@storeshape{open}%
+  \def\dfd@level{}\def\dfd@parent{}\def\dfd@autonum{0}%
+  \dfd@pcount=0
+  \pgfqkeys{/dfd/diagram}{#1}%
+  \tikzpicture}{\endtikzpicture\endgroup}
 %    \end{macrocode}
-% Core node builder \cs{dfd@mk}\marg{style}\marg{keys}\marg{id}\marg{text}\marg{number-in-text}.
+% Core node builder \cs{dfd@mk}\marg{style}\marg{keys}\marg{id}\marg{text}\marg{number-in-text}\marg{is-process}.
 %    \begin{macrocode}
-\def\dfd@yourdon{yourdon}\def\dfd@gane{gane}\def\dfd@rd{rounded}
-\def\dfd@mk#1#2#3#4#5{%
+\def\dfd@yourdon{yourdon}\def\dfd@gane{gane}\def\dfd@ssadm{ssadm}\def\dfd@rd{rounded}
+\def\dfd@ctx{context}
+\def\dfd@mk#1#2#3#4#5#6{%
   \begingroup
   \def\dfd@at{}\def\dfd@numkey{}\def\dfd@lockey{}\def\dfd@dupkey{0}\def\dfd@col{}\def\dfd@rest{}%
   \pgfqkeys{/dfd/node}{#2}%
+  \ifnum#6=1
+    \ifx\dfd@numkey\@empty
+      \ifnum\dfd@autonum=1
+        \global\advance\dfd@pcount 1
+        \ifx\dfd@level\dfd@ctx
+          \def\dfd@numkey{0}%
+        \else
+          \ifx\dfd@parent\@empty
+            \edef\dfd@numkey{\the\dfd@pcount}%
+          \else
+            \edef\dfd@numkey{\dfd@parent.\the\dfd@pcount}%
+          \fi
+        \fi
+      \fi
+    \fi
+  \fi
   \let\dfd@num\dfd@numkey
   \let\dfd@loc\dfd@lockey
   \let\dfd@dup\dfd@dupkey
@@ -186,34 +287,84 @@
     \ifx\dfd@at\@empty\else at \dfd@at\fi {\unexpanded\expandafter{\dfd@txt}};}%
   \dfd@do
   \endgroup}
-\newcommand\External[3][]{\dfd@mk{dfd external}{#1}{#2}{#3}{0}}
+\newcommand\External[3][]{%
+  \ifx\dfd@notation\dfd@ssadm
+    \dfd@mk{dfd ssadm external}{#1}{#2}{#3}{0}{0}%
+  \else
+    \dfd@mk{dfd external}{#1}{#2}{#3}{0}{0}%
+  \fi}
 \newcommand\Process[3][]{%
   \def\dfd@pst{dfd \dfd@notation\space process}%
-  \dfd@mk{\dfd@pst}{#1}{#2}{\ifx\dfd@notation\dfd@gane\vspace*{3pt}#3\else#3\fi}{\ifx\dfd@notation\dfd@yourdon 1\else 0\fi}}
+  \dfd@mk{\dfd@pst}{#1}{#2}{\ifx\dfd@notation\dfd@yourdon #3\else\vspace*{5pt}#3\fi}{\ifx\dfd@notation\dfd@yourdon 1\else 0\fi}{1}}
 \newcommand\ControlProcess[3][]{%
   \def\dfd@pst{dfd \dfd@notation\space control}%
-  \dfd@mk{\dfd@pst}{#1}{#2}{\ifx\dfd@notation\dfd@gane\vspace*{3pt}#3\else#3\fi}{\ifx\dfd@notation\dfd@yourdon 1\else 0\fi}}
+  \dfd@mk{\dfd@pst}{#1}{#2}{\ifx\dfd@notation\dfd@yourdon #3\else\vspace*{5pt}#3\fi}{\ifx\dfd@notation\dfd@yourdon 1\else 0\fi}{1}}
 \newcommand\Store[3][]{%
+  \begingroup
+  \def\dfd@at{}\def\dfd@numkey{}\def\dfd@lockey{}\def\dfd@dupkey{0}\def\dfd@col{}\def\dfd@rest{}%
+  \pgfqkeys{/dfd/node}{#1}%
   \ifx\dfd@notation\dfd@gane
-    \def\dfd@sst{dfd gane store}%
-    \dfd@mk{\dfd@sst}{#1}{#2}{\hspace*{.72cm}#3}{0}%
+    \edef\dfd@sp{\ifnum\dfd@dupkey=1 .96cm\else .80cm\fi}%
+    \dfd@mk{dfd gane store}{#1}{#2}{\hspace*{\dfd@sp}#3\hspace*{.12cm}}{0}{0}%
+  \else\ifx\dfd@notation\dfd@ssadm
+    \edef\dfd@sp{\ifnum\dfd@dupkey=1 .96cm\else .80cm\fi}%
+    \dfd@mk{dfd ssadm store}{#1}{#2}{\hspace*{\dfd@sp}#3\hspace*{.12cm}}{0}{0}%
   \else
     \ifx\dfd@storeshape\dfd@rd
-      \dfd@mk{dfd rounded store}{#1}{#2}{#3}{0}%
+      \dfd@mk{dfd rounded store}{#1}{#2}{#3}{0}{0}%
     \else
-      \dfd@mk{dfd yourdon store}{#1}{#2}{\hspace*{.55cm}#3}{0}%
+      \edef\dfd@sp{\ifx\dfd@numkey\@empty\ifnum\dfd@dupkey=1 .38cm\else 0pt\fi\else\ifnum\dfd@dupkey=1 .90cm\else .74cm\fi\fi}%
+      \dfd@mk{dfd yourdon store}{#1}{#2}{\hspace*{\dfd@sp}#3\hspace*{.12cm}}{0}{0}%
     \fi
-  \fi}
+  \fi\fi
+  \endgroup}
 %    \end{macrocode}
-% Flow command: delegates to \cs{modeltexLink}, supporting \texttt{bidirectional} and \texttt{control}.
+% Flow command: delegates to \cs{modeltexLink} for standard routes, and handles
+% multi-segment \texttt{route=hvh}, \texttt{route=vhv}, and \texttt{via=\{(x,y)\}}.
 %    \begin{macrocode}
+\def\dfd@rt@hvh{hvh}\def\dfd@rt@vhv{vhv}
 \newcommand\Flow[4][]{%
   \begingroup
-  \modeltexLabelReset\def\dfd@frt{}\def\dfd@frest{}%
+  \modeltexLabelReset\def\dfd@frt{}\def\dfd@frest{}\def\dfd@froute{}\def\dfd@fturn{0.5}\def\dfd@fvia{}%
   \pgfqkeys{/dfd/flow}{#1}%
-  \edef\dfd@lo{\dfd@frt style={\unexpanded\expandafter{\dfd@frest}}}%
-  \expandafter\modeltexLink\expandafter[\dfd@lo]{#2}{#3}{#4}%
+  \ifx\dfd@fvia\@empty
+    \ifx\dfd@froute\dfd@rt@hvh
+      \modeltexAnchor\dfd@fa{#2}\modeltexAnchor\dfd@fb{#3}%
+      \coordinate (dfd@mid) at ($(\dfd@fa)!\dfd@fturn!(\dfd@fb)$);
+      \edef\dfd@do{\noexpand\draw[modeltex link\unexpanded\expandafter{\dfd@frest}] (\dfd@fa) -- (\dfd@fa -| dfd@mid) -- node[modeltex label,\modeltexLabelKeys]{\unexpanded{#4}} (\dfd@fb -| dfd@mid) -- (\dfd@fb);}%
+      \dfd@do
+    \else\ifx\dfd@froute\dfd@rt@vhv
+      \modeltexAnchor\dfd@fa{#2}\modeltexAnchor\dfd@fb{#3}%
+      \coordinate (dfd@mid) at ($(\dfd@fa)!\dfd@fturn!(\dfd@fb)$);
+      \edef\dfd@do{\noexpand\draw[modeltex link\unexpanded\expandafter{\dfd@frest}] (\dfd@fa) -- (\dfd@fa |- dfd@mid) -- node[modeltex label,\modeltexLabelKeys]{\unexpanded{#4}} (\dfd@fb |- dfd@mid) -- (\dfd@fb);}%
+      \dfd@do
+    \else
+      \ifx\dfd@froute\@empty\else\edef\dfd@frt{\dfd@frt route=\dfd@froute,}\fi
+      \edef\dfd@lo{\dfd@frt style={\unexpanded\expandafter{\dfd@frest}}}%
+      \expandafter\modeltexLink\expandafter[\dfd@lo]{#2}{#3}{#4}%
+    \fi\fi
+  \else
+    \modeltexAnchor\dfd@fa{#2}\modeltexAnchor\dfd@fb{#3}%
+    \edef\dfd@do{\noexpand\draw[modeltex link\unexpanded\expandafter{\dfd@frest}] (\dfd@fa) -- \dfd@fvia -- node[modeltex label,\modeltexLabelKeys]{\unexpanded{#4}} (\dfd@fb);}%
+    \dfd@do
+  \fi
   \endgroup}
+%    \end{macrocode}
+% Data dictionary helpers (DeMarco/Yourdon BNF notation).
+%    \begin{macrocode}
+\newenvironment{datadictionary}{%
+  \par\noindent\small
+  \begin{tabular}{@{}r@{\;=\;}l@{}}%
+}{\end{tabular}\par}
+\newcommand\DDEntry[2]{\textbf{#1} & #2 \\}
+\newcommand\DDOptional[1]{(#1)}
+\newcommand\DDRepeat[2][]{%
+  \if\relax\detokenize{#1}\relax\{#2\}\else\{#2\}$_{#1}$\fi}
+\newcommand\DDEither[1]{%
+  [\begingroup\def\dfd@sep{}%
+  \@for\dfd@item:=#1\do{\dfd@sep\dfd@item\def\dfd@sep{\;\textbar\;}}%
+  \endgroup]}
+\newcommand\DDComment[1]{\textit{* #1 *}}
 %    \end{macrocode}
 % \iffalse
 %</package>
