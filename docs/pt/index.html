@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dfd-magic — Diagramas de Fluxo de Dados para LaTeX e TikZ</title>
+  <meta name="description" content="Diagramas de fluxo de dados (DFD) em LaTeX/TikZ com suporte às notações Gane & Sarson e Yourdon/DeMarco e setas curvas por padrão.">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/dfd-magic/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/dfd-magic/pt/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="../favicon.svg" alt="dfd-magic icon">
+        <span>dfd<span class="suffix">-magic</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Visão Geral</a>
+        <a href="#languages">Linguagens</a>
+        <a href="#install">Instalação</a>
+        <a href="#family">Família</a>
+        <a class="nav-hub" href="https://xexeo.github.io/diagram-magic/pt/">✦ Diagram Magic</a>
+        <a href="https://github.com/xexeo/dfd-magic" rel="noopener" target="_blank">GitHub ↗</a>
+        <span class="lang-switch" aria-label="Language">
+          <a href="../">EN</a>
+          <a href="./" aria-current="page">PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-logo-wrap">
+          <img class="hero-logo" src="../logo.png" alt="dfd-magic logo">
+        </div>
+        <div class="badges">
+          <span class="badge wip">Em Desenvolvimento</span>
+          <span class="badge neutral">LaTeX / TikZ</span>
+          <span class="badge neutral">LPPL 1.3c</span>
+        </div>
+        <h1>Diagramas de fluxo de dados para LaTeX, desenhados com TikZ</h1>
+        <p class="lead">Modele processos, depósitos de dados, entidades externas e fluxos nas notações Gane & Sarson ou Yourdon/DeMarco, com setas curvas habilitadas por padrão.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/xexeo/dfd-magic" rel="noopener" target="_blank">Código no GitHub ↗</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/diagram-magic/pt/">Catálogo Diagram Magic ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="overview">
+      <div class="wrap">
+        <h2 class="sec-title">O que é</h2>
+        <p class="sec-sub">Parte da família Diagram Magic, compartilhando nós, ligações, roteamento e posicionamento de rótulos do base-magic.</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Notações</span>
+            <h3>Gane & Sarson e Yourdon</h3>
+            <p>Notações clássicas da análise estruturada para diagramas de contexto (Nível 0) e decomposições em níveis.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Roteamento</span>
+            <h3>Fluxos curvos por padrão</h3>
+            <p>Herda o roteamento do <code>base-magic</code> com setas curvas suaves como padrão, além das opções retas e ortogonais.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Rótulos</span>
+            <h3>Rótulos limpos nas setas</h3>
+            <p>Posicionamento preciso com <code>label pos</code>, <code>label at</code>, <code>label align</code> e <code>label rotate</code> — sempre sem caixas de fundo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="languages">
+      <div class="wrap">
+        <h2 class="sec-title">Arquitetura em duas linguagens</h2>
+        <p class="sec-sub">Como todos os pacotes da família Diagram Magic, o <code>dfd-magic</code> separa comandos concisos de modelagem dos estilos TikZ reutilizáveis.</p>
+        <div class="cards-2">
+          <article class="card">
+            <span class="pill-tag">Camada 1</span>
+            <h3>Linguagem fácil</h3>
+            <p>Comandos curtos e declarativos pensados para leitura natural em artigos, livros e apresentações, com posicionamento limpo e convenções sensatas.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Camada 2</span>
+            <h3>Linguagem TikZ</h3>
+            <p>Estilos, formas e macros TikZ sobre os quais a linguagem fácil é construída — permitindo misturar TikZ puro livremente sempre que um diagrama exigir ajuste fino.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="install">
+      <div class="wrap">
+        <h2 class="sec-title">Instalação e código-fonte</h2>
+        <p class="sec-sub">Tudo vem de um único arquivo de programação literária, <code>dfd-magic.dtx</code>. Execute <code>latex dfd-magic.ins</code> para gerar <code>dfd-magic.sty</code> e <code>lualatex dfd-magic.dtx</code> para compilar o manual. Requer <code>base-magic</code>. Licença: LPPL 1.3c.</p>
+        <pre><code>latex dfd-magic.ins
+lualatex dfd-magic.dtx</code></pre>
+      </div>
+    </section>
+
+    <section id="family">
+      <div class="wrap">
+        <h2 class="sec-title">A família Diagram Magic</h2>
+        <p class="sec-sub">Todos os pacotes compartilham a mesma filosofia visual e o núcleo comum <code>base-magic</code>.</p>
+        <div class="family-pills">
+          <a class="family-pill hub" href="https://xexeo.github.io/diagram-magic/pt/">✦ Diagram Magic</a>
+          <a class="family-pill" href="https://xexeo.github.io/uml-magic/">uml-magic</a>
+          <a class="family-pill" href="https://xexeo.github.io/bpmnx/">bpmnx</a>
+          <a class="family-pill" href="https://xexeo.github.io/base-magic/pt/">base-magic</a>
+          <a class="family-pill" href="https://xexeo.github.io/er-magic/pt/">er-magic</a>
+          <a class="family-pill" href="https://xexeo.github.io/idef-magic/pt/">idef-magic</a>
+          <a class="family-pill" href="https://xexeo.github.io/pertcpm-magic/pt/">pertcpm-magic</a>
+          <a class="family-pill" href="https://xexeo.github.io/aris-magic/pt/">aris-magic</a>
+          <a class="family-pill" href="https://xexeo.github.io/organograma-magic/pt/">organograma-magic</a>
+          <a class="family-pill" href="https://xexeo.github.io/archmate-magic/pt/">archmate-magic</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="ai-note">
+    <div class="wrap">Por Geraldo Xexéo (PESC/COPPE/UFRJ). Declaração de uso de IA: estrutura do pacote escrita por Claude Sonnet 5.5 via Claude Code (19/12/2026); página bilíngue aprimorada com auxílio de IA; revisão humana pendente.</div>
+  </div>
+
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
+</body>
+</html>
