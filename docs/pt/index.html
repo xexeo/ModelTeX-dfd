@@ -48,10 +48,12 @@
         <h1>Diagramas de fluxo de dados para LaTeX, desenhados com TikZ</h1>
         <p class="lead">Modele processos, depósitos de dados, entidades externas, processos de controle Ward–Mellor e dicionários de dados nas notações Yourdon/DeMarco, Gane &amp; Sarson ou SSADM, com setas curvas por padrão.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="../manual.pdf">Manual (PDF)</a>
-          <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-dfd" rel="noopener" target="_blank">Código no GitHub ↗</a>
-          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">Catálogo ModelTeX ↗</a>
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-dfd">GitHub</a>
+          <a class="btn btn-secondary" href="../manual.pdf">Manual</a>
+          <a class="btn btn-secondary" href="#quick-reference">Referência rápida</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
         </div>
+
       </div>
     </section>
 
@@ -148,6 +150,22 @@ lualatex modeltex-dfd.dtx</code></pre>
       </div>
     </section>
 
+      <section class="alt" id="quick-reference">
+      <div class="wrap">
+        <h2 class="sec-title">Referência rápida</h2>
+        <p>Use uma entidade externa, um processo e um depósito de dados nas extremidades dos fluxos. <a href="../manual.pdf">Consulte o manual para ver todas as opções.</a></p>
+        <pre><code>\usepackage{modeltex-dfd}
+
+\begin{dfd}[notation=gane,parent=1,auto number,monochrome]
+  \External[at={(0,3.0)}]{cust}{Customer}
+  \Process[at={(4.8,3.0)},location=Portal]{ord}{Place Order}
+  \Store[at={(4.8,0.4)},number=D1]{db}{Orders}
+  \Flow[bend=18,label pos=n]{cust}{ord}{Order}
+  \Flow[bend=18,label pos=s]{ord}{cust}{Receipt}
+  \Flow[route=straight,bidirectional,label pos=e]{ord.south}{db.north}{Record}
+\end{dfd}</code></pre>
+      </div>
+    </section>
   </main>
 
   <script src="https://xexeo.github.io/assets/header.js" defer></script>
