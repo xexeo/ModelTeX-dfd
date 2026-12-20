@@ -12,10 +12,20 @@
 %% GENERATED FILE: do not edit; change modeltex-dfd.dtx instead.
 %% 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-dfd}[2026/12/19 v1.0.0 Data flow diagrams (Yourdon, Gane and Sarson, SSADM) with TikZ]
+\ProvidesPackage{modeltex-dfd}[2026/12/20 v1.1.0 Data flow diagrams (Yourdon, Gane and Sarson, SSADM) with TikZ]
 \RequirePackage{tabularx}
-\RequirePackage{modeltex-base}
+\RequirePackage{modeltex-base}[2026/12/20]
 \modeltexDefaultRoute{curved}
+\colorlet{dfd@ganeband}{gray!28}
+\ModelTeXDeclareDiagramKind{dfd/diagram}{}
+\ModelTeXDeclareDiagramKind{dfd/yourdon}{}
+\ModelTeXDeclareDiagramKind{dfd/gane}{}
+\ModelTeXDeclareDiagramKind{dfd/ssadm}{}
+\ModelTeXDeclareStyle{dfd/external}{}
+\ModelTeXDeclareStyle{dfd/process}{}
+\ModelTeXDeclareStyle{dfd/controlProcess}{}
+\ModelTeXDeclareStyle{dfd/store}{}
+\ModelTeXDeclareStyle{dfd/flow}{}
 \def\dfd@num{}
 \def\dfd@loc{}
 \def\dfd@dup{0}
@@ -66,7 +76,7 @@
   dfd gane control/.style={dfd gane process,dashed},
   dfd gane store/.style={modeltex node,draw=none,minimum width=3.4cm,minimum height=.92cm,font=\small,
     path picture={
-      \fill[gray!28] (path picture bounding box.north west) rectangle ([xshift=.72cm]path picture bounding box.south west);
+      \fill[dfd@ganeband] (path picture bounding box.north west) rectangle ([xshift=.72cm]path picture bounding box.south west);
       \draw (path picture bounding box.north west) -- (path picture bounding box.north east)
             (path picture bounding box.south west) -- (path picture bounding box.south east)
             (path picture bounding box.north west) -- (path picture bounding box.south west)
@@ -100,12 +110,16 @@
   dfd bidir flow/.style={arrows={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}}}}
 \def\dfd@notation{yourdon}\def\dfd@storeshape{open}
 \def\dfd@level{}\def\dfd@parent{}\def\dfd@autonum{0}
+\def\dfd@dname{}\def\dfd@dmono{0}\def\dfd@drest{}
 \pgfqkeys{/dfd/diagram}{
   notation/.store in=\dfd@notation,
   store shape/.store in=\dfd@storeshape,
   level/.store in=\dfd@level,
   parent/.store in=\dfd@parent,
-  auto number/.code={\def\dfd@autonum{1}}}
+  auto number/.code={\def\dfd@autonum{1}},
+  name/.store in=\dfd@dname,
+  monochrome/.code={\def\dfd@dmono{1}\colorlet{dfd@ganeband}{white}},
+  .unknown/.code={\expandafter\def\expandafter\dfd@drest\expandafter{\dfd@drest,\pgfkeyscurrentname=#1}}}
 \pgfqkeys{/dfd/node}{
   at/.store in=\dfd@at,
   number/.store in=\dfd@numkey,
@@ -127,16 +141,33 @@
   \begingroup
   \def\dfd@notation{yourdon}\def\dfd@storeshape{open}%
   \def\dfd@level{}\def\dfd@parent{}\def\dfd@autonum{0}%
+  \def\dfd@dname{}\def\dfd@dmono{0}\def\dfd@drest{}%
   \dfd@pcount=0
   \pgfqkeys{/dfd/diagram}{#1}%
-  \tikzpicture}{\endtikzpicture\endgroup}
+  \edef\dfd@mtargs{kind=dfd/diagram%
+    \ifx\dfd@dname\@empty\else,name=\dfd@dname\fi
+    \ifnum\dfd@dmono=1 ,monochrome\fi
+    \ifx\dfd@drest\@empty\else,tikz={\unexpanded\expandafter{\dfd@drest}}\fi}%
+  \expandafter\modeltexdiagram\expandafter[\dfd@mtargs]%
+}{\endmodeltexdiagram\endgroup}
 \def\dfd@yourdon{yourdon}\def\dfd@gane{gane}\def\dfd@ssadm{ssadm}\def\dfd@rd{rounded}
 \def\dfd@ctx{context}
-\def\dfd@mk#1#2#3#4#5#6{%
+\def\dfd@emitnode#1#2#3#4#5#6#7#8#9{%
+  \begingroup
+  \def\dfd@num{#1}\def\dfd@loc{#2}\def\dfd@dup{#3}%
+  \def\dfd@stype{#5}\modeltex@resolve@shared\dfd@stype\dfd@sstyle
+  \edef\dfd@nopts{#4%
+    \ifx\dfd@sstyle\@empty\else,\unexpanded\expandafter{\dfd@sstyle}\fi
+    \if\relax\detokenize{#6}\relax\else,fill=#6\fi
+    \unexpanded{#7}}%
+  \edef\dfd@ndraw{\noexpand\node[\unexpanded\expandafter{\dfd@nopts}] (#8) \unexpanded{#9};}%
+  \dfd@ndraw
+  \endgroup}
+\def\dfd@mk#1#2#3#4#5#6#7{%
   \begingroup
   \def\dfd@at{}\def\dfd@numkey{}\def\dfd@lockey{}\def\dfd@dupkey{0}\def\dfd@col{}\def\dfd@rest{}%
-  \pgfqkeys{/dfd/node}{#2}%
-  \ifnum#6=1
+  \pgfqkeys{/dfd/node}{#3}%
+  \ifnum#7=1
     \ifx\dfd@numkey\@empty
       \ifnum\dfd@autonum=1
         \global\advance\dfd@pcount 1
@@ -152,73 +183,89 @@
       \fi
     \fi
   \fi
-  \let\dfd@num\dfd@numkey
-  \let\dfd@loc\dfd@lockey
-  \let\dfd@dup\dfd@dupkey
-  \edef\dfd@txt{\ifx\dfd@numkey\@empty\else\ifnum#5=1 {\noexpand\scriptsize\noexpand\bfseries\dfd@numkey}\noexpand\\\fi\fi
-    \unexpanded{#4}}%
-  \edef\dfd@do{\noexpand\node[#1\ifx\dfd@col\@empty\else,fill=\dfd@col\fi\unexpanded\expandafter{\dfd@rest}] (#3)
-    \ifx\dfd@at\@empty\else at \dfd@at\fi {\unexpanded\expandafter{\dfd@txt}};}%
-  \dfd@do
-  \endgroup}
+  \edef\dfd@txt{\ifx\dfd@numkey\@empty\else\ifnum#6=1 {\noexpand\scriptsize\noexpand\bfseries\dfd@numkey}\noexpand\\\fi\fi
+    \unexpanded{#5}}%
+  \edef\dfd@atpart{\ifx\dfd@at\@empty\else at \dfd@at\fi\space {\unexpanded\expandafter{\dfd@txt}}}%
+  \xdef\dfd@g@code{\noexpand\dfd@emitnode{\dfd@numkey}{\dfd@lockey}{\dfd@dupkey}{#2}{#1}{\dfd@col}{\unexpanded\expandafter{\dfd@rest}}{#4}{\unexpanded\expandafter{\dfd@atpart}}}%
+  \endgroup
+  \ModelTeXIfCollectingTF
+    {\expandafter\dfd@stage@node\expandafter{\dfd@g@code}{#4}}%
+    {\dfd@g@code}}
+\def\dfd@stage@node#1#2{\ModelTeXStageNode{#2}{#1}}
+\def\dfd@mk@st#1#2{\dfd@mk{#2}{#1}}
 \newcommand\External[3][]{%
   \ifx\dfd@notation\dfd@ssadm
-    \dfd@mk{dfd ssadm external}{#1}{#2}{#3}{0}{0}%
+    \dfd@mk{dfd/external}{dfd ssadm external}{#1}{#2}{#3}{0}{0}%
   \else
-    \dfd@mk{dfd external}{#1}{#2}{#3}{0}{0}%
+    \dfd@mk{dfd/external}{dfd external}{#1}{#2}{#3}{0}{0}%
   \fi}
 \newcommand\Process[3][]{%
-  \def\dfd@pst{dfd \dfd@notation\space process}%
-  \dfd@mk{\dfd@pst}{#1}{#2}{\ifx\dfd@notation\dfd@yourdon #3\else\vspace*{5pt}#3\fi}{\ifx\dfd@notation\dfd@yourdon 1\else 0\fi}{1}}
+  \edef\dfd@pst{dfd \dfd@notation\space process}%
+  \expandafter\dfd@mk@st\expandafter{\dfd@pst}{dfd/process}{#1}{#2}{\ifx\dfd@notation\dfd@yourdon #3\else\vspace*{5pt}#3\fi}{\ifx\dfd@notation\dfd@yourdon 1\else 0\fi}{1}}
 \newcommand\ControlProcess[3][]{%
-  \def\dfd@pst{dfd \dfd@notation\space control}%
-  \dfd@mk{\dfd@pst}{#1}{#2}{\ifx\dfd@notation\dfd@yourdon #3\else\vspace*{5pt}#3\fi}{\ifx\dfd@notation\dfd@yourdon 1\else 0\fi}{1}}
+  \edef\dfd@pst{dfd \dfd@notation\space control}%
+  \expandafter\dfd@mk@st\expandafter{\dfd@pst}{dfd/controlProcess}{#1}{#2}{\ifx\dfd@notation\dfd@yourdon #3\else\vspace*{5pt}#3\fi}{\ifx\dfd@notation\dfd@yourdon 1\else 0\fi}{1}}
 \newcommand\Store[3][]{%
   \begingroup
   \def\dfd@at{}\def\dfd@numkey{}\def\dfd@lockey{}\def\dfd@dupkey{0}\def\dfd@col{}\def\dfd@rest{}%
   \pgfqkeys{/dfd/node}{#1}%
   \ifx\dfd@notation\dfd@gane
-    \edef\dfd@sp{\ifnum\dfd@dupkey=1 .96cm\else .80cm\fi}%
-    \dfd@mk{dfd gane store}{#1}{#2}{\hspace*{\dfd@sp}#3\hspace*{.12cm}}{0}{0}%
+    \xdef\dfd@g@sp{\ifnum\dfd@dupkey=1 .96cm\else .80cm\fi}%
+    \gdef\dfd@g@st{dfd gane store}%
   \else\ifx\dfd@notation\dfd@ssadm
-    \edef\dfd@sp{\ifnum\dfd@dupkey=1 .96cm\else .80cm\fi}%
-    \dfd@mk{dfd ssadm store}{#1}{#2}{\hspace*{\dfd@sp}#3\hspace*{.12cm}}{0}{0}%
+    \xdef\dfd@g@sp{\ifnum\dfd@dupkey=1 .96cm\else .80cm\fi}%
+    \gdef\dfd@g@st{dfd ssadm store}%
   \else
     \ifx\dfd@storeshape\dfd@rd
-      \dfd@mk{dfd rounded store}{#1}{#2}{#3}{0}{0}%
+      \gdef\dfd@g@sp{}%
+      \gdef\dfd@g@st{dfd rounded store}%
     \else
-      \edef\dfd@sp{\ifx\dfd@numkey\@empty\ifnum\dfd@dupkey=1 .38cm\else 0pt\fi\else\ifnum\dfd@dupkey=1 .90cm\else .74cm\fi\fi}%
-      \dfd@mk{dfd yourdon store}{#1}{#2}{\hspace*{\dfd@sp}#3\hspace*{.12cm}}{0}{0}%
+      \xdef\dfd@g@sp{\ifx\dfd@numkey\@empty\ifnum\dfd@dupkey=1 .38cm\else 0pt\fi\else\ifnum\dfd@dupkey=1 .90cm\else .74cm\fi\fi}%
+      \gdef\dfd@g@st{dfd yourdon store}%
     \fi
   \fi\fi
-  \endgroup}
+  \endgroup
+  \ifx\dfd@g@sp\@empty
+    \expandafter\dfd@mk@st\expandafter{\dfd@g@st}{dfd/store}{#1}{#2}{#3}{0}{0}%
+  \else
+    \expandafter\dfd@mk@st\expandafter{\dfd@g@st}{dfd/store}{#1}{#2}{\hspace*{\dfd@g@sp}#3\hspace*{.12cm}}{0}{0}%
+  \fi}
 \def\dfd@rt@hvh{hvh}\def\dfd@rt@vhv{vhv}
-\newcommand\Flow[4][]{%
+\def\dfd@drawflow#1#2#3#4{%
   \begingroup
   \modeltexLabelReset\def\dfd@frt{}\def\dfd@frest{}\def\dfd@froute{}\def\dfd@fturn{0.5}\def\dfd@fvia{}%
   \pgfqkeys{/dfd/flow}{#1}%
+  \def\dfd@ftype{dfd/flow}\modeltex@resolve@shared\dfd@ftype\dfd@fshared
+  \edef\dfd@fstyle{\ifx\dfd@fshared\@empty\else,\unexpanded\expandafter{\dfd@fshared}\fi\unexpanded\expandafter{\dfd@frest}}%
   \ifx\dfd@fvia\@empty
     \ifx\dfd@froute\dfd@rt@hvh
       \modeltexAnchor\dfd@fa{#2}\modeltexAnchor\dfd@fb{#3}%
       \coordinate (dfd@mid) at ($(\dfd@fa)!\dfd@fturn!(\dfd@fb)$);
-      \edef\dfd@do{\noexpand\draw[modeltex link\unexpanded\expandafter{\dfd@frest}] (\dfd@fa) -- (\dfd@fa -| dfd@mid) -- node[modeltex label,\modeltexLabelKeys]{\unexpanded{#4}} (\dfd@fb -| dfd@mid) -- (\dfd@fb);}%
+      \edef\dfd@do{\noexpand\draw[modeltex link\unexpanded\expandafter{\dfd@fstyle}] (\dfd@fa) -- (\dfd@fa -| dfd@mid) -- node[modeltex label,\modeltexLabelKeys]{\unexpanded{#4}} (\dfd@fb -| dfd@mid) -- (\dfd@fb);}%
       \dfd@do
     \else\ifx\dfd@froute\dfd@rt@vhv
       \modeltexAnchor\dfd@fa{#2}\modeltexAnchor\dfd@fb{#3}%
       \coordinate (dfd@mid) at ($(\dfd@fa)!\dfd@fturn!(\dfd@fb)$);
-      \edef\dfd@do{\noexpand\draw[modeltex link\unexpanded\expandafter{\dfd@frest}] (\dfd@fa) -- (\dfd@fa |- dfd@mid) -- node[modeltex label,\modeltexLabelKeys]{\unexpanded{#4}} (\dfd@fb |- dfd@mid) -- (\dfd@fb);}%
+      \edef\dfd@do{\noexpand\draw[modeltex link\unexpanded\expandafter{\dfd@fstyle}] (\dfd@fa) -- (\dfd@fa |- dfd@mid) -- node[modeltex label,\modeltexLabelKeys]{\unexpanded{#4}} (\dfd@fb |- dfd@mid) -- (\dfd@fb);}%
       \dfd@do
     \else
       \ifx\dfd@froute\@empty\else\edef\dfd@frt{\dfd@frt route=\dfd@froute,}\fi
-      \edef\dfd@lo{\dfd@frt style={\unexpanded\expandafter{\dfd@frest}}}%
+      \edef\dfd@lo{\dfd@frt shared style=dfd/flow,style={\unexpanded\expandafter{\dfd@frest}}}%
       \expandafter\modeltexLink\expandafter[\dfd@lo]{#2}{#3}{#4}%
     \fi\fi
   \else
     \modeltexAnchor\dfd@fa{#2}\modeltexAnchor\dfd@fb{#3}%
-    \edef\dfd@do{\noexpand\draw[modeltex link\unexpanded\expandafter{\dfd@frest}] (\dfd@fa) -- \dfd@fvia -- node[modeltex label,\modeltexLabelKeys]{\unexpanded{#4}} (\dfd@fb);}%
+    \edef\dfd@do{\noexpand\draw[modeltex link\unexpanded\expandafter{\dfd@fstyle}] (\dfd@fa) -- \dfd@fvia -- node[modeltex label,\modeltexLabelKeys]{\unexpanded{#4}} (\dfd@fb);}%
     \dfd@do
   \fi
   \endgroup}
+\newcommand\Flow[4][]{%
+  \ModelTeXIfCollectingTF{%
+    \ModelTeXResolveEndpoint\dfd@epA{#2}%
+    \ModelTeXResolveEndpoint\dfd@epB{#3}%
+    \edef\dfd@eps{\dfd@epA,\dfd@epB}%
+    \expandafter\ModelTeXStageConnection\expandafter{\dfd@eps}{\dfd@drawflow{#1}{#2}{#3}{#4}}%
+  }{\dfd@drawflow{#1}{#2}{#3}{#4}}}
 \newenvironment{datadictionary}[1][\linewidth]{%
   \par\noindent\small
   \tabularx{#1}{@{}r@{\;=\;}>{\raggedright\arraybackslash}X@{}}%

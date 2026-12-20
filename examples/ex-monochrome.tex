@@ -1,0 +1,14 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{modeltex-dfd}
+\begin{document}
+\begin{dfd}[notation=gane,parent=1,auto number,monochrome]
+  \External[at={(0,3.0)}]{cust}{Customer}
+  \Process[at={(4.8,3.0)},location=Portal]{ord}{Place Order}
+  \Store[at={(4.8,0.4)},number=D1]{db}{Orders}
+  \Flow[bend=18,label pos=n]{cust}{ord}{Order}
+  \Flow[bend=18,label pos=s]{ord}{cust}{Receipt}
+  \Flow[route=straight,bidirectional,label pos=e]{ord.south}{db.north}{Record}
+\end{dfd}
+\end{document}

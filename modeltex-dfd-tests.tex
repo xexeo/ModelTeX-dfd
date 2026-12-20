@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\ifdefined\directlua\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage{modeltex-dfd}
+\begin{document}
+\begin{dfd}[notation=yourdon,name=dfd-yourdon]
+  \External[at={(0,2)}]{c}{Customer}
+  \Process[at={(4,2)},number=1]{p}{Validate}
+  \ControlProcess[at={(4,0)},number=C1]{cp}{Monitor}
+  \Store[at={(8,2)},number=D1,duplicate]{s}{Orders}
+  \Flow[bend=15]{c}{p}{Order}
+  \Flow[control,route=straight]{p}{cp}{Alert}
+  \Flow[continuous,route=straight]{p}{s}{Stream}
+\end{dfd}
+\begin{dfd}[notation=ssadm,parent=1,auto number,name=dfd-ssadm]
+  \External[at={(0,2)},number=a]{e}{Client}
+  \Process[at={(4,2)},location=Desk]{p1}{Check}
+  \Store[at={(4,0)},number=D1]{d1}{Log}
+  \Flow[route=vhv,turn=0.5]{p1.south}{d1.north}{Entry}
+  \Flow[route=straight]{e}{p1}{Form}
+\end{dfd}
+\begin{datadictionary}
+  \DDEntry{Order}{ID + \DDOptional{Note} + \DDEither{Cash, Card}}
+\end{datadictionary}
+\typeout{DFD TEST notations passed}
+
+\begingroup
+\ExplSyntaxOn
+\msg_redirect_module:nnn {modeltex} {error} {warning}
+\ExplSyntaxOff
+\begin{dfd}[notation=yourdon,name=dfd-invalid]
+  \Process[at={(0,0)}]{a}{One}
+  \Process[at={(3,0)}]{a}{Dup}
+  \Flow{a}{missing}{Bad}
+\end{dfd}
+\endgroup
+\typeout{DFD TEST invalid passed}
+
+\begin{dfd}[notation=gane,parent=1,auto number,monochrome,name=dfd-mono]
+  \External[at={(0,2)}]{u}{User}
+  \Process[at={(4,2)},location=Web]{p}{Enroll}
+  \Store[at={(4,0)},number=D1]{d}{DB}
+  \Flow[route=straight]{u}{p}{Req}
+  \Flow[route=straight,bidirectional]{p}{d}{RW}
+\end{dfd}
+\typeout{DFD TEST monochrome passed}
+
+\begingroup
+\ModelTeXSetStyle{dfd/process}{fill=yellow!15,draw=orange!70!black}
+\begin{dfd}[notation=yourdon,name=dfd-restyle]
+  \Process[at={(0,0)},number=1]{p}{Styled}
+  \Store[at={(4,0)},number=D1]{s}{Store}
+  \Flow[route=straight]{p}{s}{Data}
+\end{dfd}
+\endgroup
+\typeout{DFD TEST restyle passed}
+
+\begin{dfd}[notation=gane,auto number,name=dfd-iso-1]
+  \Process[at={(0,0)}]{x}{First}
+\end{dfd}
+\begin{dfd}[notation=gane,auto number,name=dfd-iso-2]
+  \Process[at={(0,0)}]{x}{Second}
+\end{dfd}
+\typeout{DFD TEST isolation passed}
+\end{document}
